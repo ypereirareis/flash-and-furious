@@ -4,7 +4,7 @@ A frame laid over every photo, with the event title and the date, and shown over
 One of the [feature modules](../../../README.md#feature-modules): active when `FEATURES` includes `frames`
 (or is `all`).
 
-The applied frame is chosen in `/admin`, among the frames of the `frames/` folder (Polaroid, Party, Cinema, Elegant included),
+The applied frame is chosen in `/admin`, among the frames of the `frames/` folder (Polaroid, Party, Cinema, Elegant, New Year included),
 with the text shown on them (event title). The chosen frame is shown on top of live view so people can place
 themselves inside it. In black & white, the frame keeps its colours.
 

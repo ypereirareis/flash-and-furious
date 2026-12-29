@@ -1,6 +1,6 @@
 # Theme decorations module
 
-Drawings matching the colour theme (pumpkins, fir trees, roses and rings, cake with candles…):
+Drawings matching the colour theme (pumpkins, fir trees, champagne and fireworks, roses and rings, cake with candles…):
 - **on the tablet**: on the corners of the preview and as a pattern in the right-hand column;
 - **on the photos**: on their corners, with or without a frame, in colour even on black & white photos.
 

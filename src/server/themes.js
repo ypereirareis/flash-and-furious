@@ -75,6 +75,13 @@ const THEMES = [
     },
   },
   {
+    id: 'newyear', label: "New Year's Eve",
+    vars: {
+      accent: '#f5c542', 'accent-rgb': '245, 197, 66',
+      bg: '#070b24', bg2: '#1c2466', stage1: '#232c6e', stage2: '#04061a', shade: '7, 11, 36', muted: '#d7d2ef', heading: '#f5c542',
+    },
+  },
+  {
     id: 'pastel', label: 'Light pastel',
     vars: { accent: '#ff5d73', 'accent-rgb': '255, 93, 115',
       bg: '#f7ecdf', bg2: '#ffffff', stage1: '#ffffff', stage2: '#eadcca', shade: '247, 236, 223',

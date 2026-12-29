@@ -24,7 +24,7 @@ async function finalFile(shot, s = server) {
 
 test('frames listed with their previews, never cached by the browser', async () => {
   const list = await server.json('/api/frames');
-  assert.deepEqual(list.map((f) => f.id), ['01-polaroid', '02-party', '03-cinema', '04-elegant']);
+  assert.deepEqual(list.map((f) => f.id), ['01-polaroid', '02-party', '03-cinema', '04-elegant', '05-newyear']);
   const preview = await media(server, list[1].preview);
   assert.deepEqual([preview.status, preview.meta.format, preview.meta.width], [200, 'png', 1200]);
   assert.match(preview.headers.get('cache-control'), /no-store/);
