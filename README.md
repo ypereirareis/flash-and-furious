@@ -84,7 +84,9 @@ The tablet, `/admin` and the slideshow ask for a password, the same for all of t
 - Typed once on a device, it is valid for **12 hours** (`SESSION_HOURS`), then asked again. A restart of the app does
   not log the devices out; changing `APP_PASSWORD` logs all of them out.
 - Without it, the pages go to a login page, then back to the page asked for; the photos, live view and the API answer 401.
-- Logins and wrong passwords are written in the [event journal](#event-journal), with the device's address.
+- **Log out**: a button in the top bar of `/admin` and next to the full screen button on the tablet (after a
+  confirmation, a guest could tap it). It logs out this device only.
+- Logins, logouts and wrong passwords are written in the [event journal](#event-journal), with the device's address.
   10 wrong passwords in a row from a device: it has to wait 15 minutes.
 
 It is a minimal protection, against guests wandering into `/admin` or the photos, for a local network:

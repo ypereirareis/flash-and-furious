@@ -146,7 +146,9 @@
     "wrong": "Mot de passe incorrect.",
     "required": "Mot de passe requis : reconnectez-vous.",
     "tooMany": "Trop d'essais : réessayez dans quelques minutes.",
-    "unreachable": "Le photobooth est injoignable."
+    "unreachable": "Le photobooth est injoignable.",
+    "logout": "Se déconnecter",
+    "logoutConfirm": "Se déconnecter de cet appareil ? Le mot de passe sera redemandé."
   },
   "journal": {
     "open": "Journal",
@@ -177,6 +179,7 @@
     "rateLimited": "Trop de requêtes depuis l'appareil {ip} : refusées pendant une minute",
     "login": "Connexion depuis l'appareil {ip}",
     "loginFailed": "Mauvais mot de passe saisi sur l'appareil {ip}",
+    "logout": "Déconnexion depuis l'appareil {ip}",
     "settingTheme": "Thème : {value}",
     "settingLiveOn": "Live view pendant le compte à rebours : activé",
     "settingLiveOff": "Live view pendant le compte à rebours : désactivé",
