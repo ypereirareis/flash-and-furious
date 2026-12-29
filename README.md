@@ -130,11 +130,11 @@ force it with the `HOST_IP` variable in `docker-compose.yml`.
 
 ## Colour theme
 
-In `/admin`, "Colour theme" card: 13 themes (including Halloween, Christmas, Wedding, Birthday, Acid pop), applied to the tablet right away.
+In `/admin`, "Colour theme" card: 14 themes (including Halloween, Christmas, New Year's Eve, Wedding, Birthday, Acid pop), applied to the tablet right away.
 To try a theme on a single screen without saving it: `http://<host>:3000/?theme=halloween`.
 The Gallery and Back buttons take the theme's bright colour.
-A theme is only colours. Drawings matching it (pumpkins, fir trees, roses and rings, cake with candles… for Halloween,
-Christmas, Wedding and Birthday) come from the [`decorations`](src/features/decorations/README.md) module: on the tablet,
+A theme is only colours. Drawings matching it (pumpkins, fir trees, champagne and fireworks, roses and rings, cake with candles… for Halloween,
+Christmas, New Year's Eve, Wedding and Birthday) come from the [`decorations`](src/features/decorations/README.md) module: on the tablet,
 on the photos, or both, with two switches in the Theme card. Decorations are optional for a theme.
 To add or change a theme: `src/server/themes.js` (one entry per theme) and its name in `src/public/locales/*.json`, then `docker compose up -d --build`.
 

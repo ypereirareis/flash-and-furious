@@ -52,7 +52,7 @@ test('settings: on the tablet by default, not on photos; checked, in the journal
   deco.journalSettings({ photoDeco: false, screenDeco: true }, { photoDeco: true, screenDeco: false }, (k) => added.push(k));
   assert.deepEqual(added, ['decorations.journal.screenOff', 'decorations.journal.photosOn']);
   const dto = deco.settingsDto(settings.get());
-  assert.deepEqual(dto.decoThemes.sort(), ['birthday', 'christmas', 'halloween', 'wedding']);
+  assert.deepEqual(dto.decoThemes.sort(), ['birthday', 'christmas', 'halloween', 'newyear', 'wedding']);
 });
 
 test('on a photo without frame, in colour over black & white, middle untouched', async () => {

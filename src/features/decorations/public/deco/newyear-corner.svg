@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+  <defs>
+    <linearGradient id="bottle" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f3d2a"/><stop offset=".45" stop-color="#1f6b4a"/><stop offset="1" stop-color="#0a2a1d"/></linearGradient>
+    <linearGradient id="wine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#e0a520"/></linearGradient>
+    <symbol id="flute" viewBox="-16 -4 32 108" overflow="visible">
+      <path d="M-13 0 Q-13 52 0 58 Q13 52 13 0 Z" fill="#eef4ff" fill-opacity=".9" stroke="#ffffff" stroke-width="2"/>
+      <path d="M-12 14 Q-12 51 0 56 Q12 51 12 14 Z" fill="url(#wine)"/>
+      <g fill="#ffffff" fill-opacity=".8"><circle cx="-4" cy="40" r="1.6"/><circle cx="3" cy="30" r="1.3"/><circle cx="-1" cy="22" r="1.1"/></g>
+      <rect x="-2" y="56" width="4" height="38" fill="#eef4ff"/>
+      <ellipse cx="0" cy="96" rx="15" ry="4.5" fill="#eef4ff" stroke="#ffffff" stroke-width="1.5"/>
+    </symbol>
+  </defs>
+  <!-- spray of foam and bubbles -->
+  <g fill="#ffe08a"><circle cx="118" cy="30" r="5"/><circle cx="128" cy="22" r="3.5"/><circle cx="110" cy="22" r="4"/><circle cx="124" cy="36" r="3"/>
+     <circle cx="136" cy="30" r="2.5"/><circle cx="116" cy="12" r="2.5"/><circle cx="104" cy="30" r="2.5"/></g>
+  <g fill="#ffffff"><circle cx="113" cy="35" r="4"/><circle cx="120" cy="25" r="2.5"/><circle cx="131" cy="15" r="2"/><circle cx="106" cy="16" r="1.8"/></g>
+  <!-- cork flying off -->
+  <g transform="translate(146 10) rotate(35)"><rect x="-6" y="-8" width="12" height="16" rx="3" fill="#c98b4a"/><rect x="-7" y="5" width="14" height="4" rx="2" fill="#a86a30"/></g>
+  <path d="M136 18 l6 -4 M134 10 l7 -1 M140 26 l7 0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  <!-- bottle -->
+  <g transform="translate(88 86) rotate(25)">
+    <path d="M-18 88 V22 Q-18 2 -6 -10 V-50 H6 V-10 Q18 2 18 22 V88 Q18 92 14 92 H-14 Q-18 92 -18 88 Z" fill="url(#bottle)"/>
+    <path d="M-7 -52 H7 V-16 Q8 -10 11 -7 H-11 Q-8 -10 -7 -16 Z" fill="#f5c542"/>
+    <path d="M-7 -40 H7" stroke="#c9961a" stroke-width="2"/>
+    <rect x="-18" y="30" width="36" height="34" fill="#fff6dc"/>
+    <rect x="-18" y="34" width="36" height="3" fill="#f5c542"/><rect x="-18" y="57" width="36" height="3" fill="#f5c542"/>
+    <path d="M0 40 Q1.26 45.74 7 47 Q1.26 48.26 0 54 Q-1.26 48.26 -7 47 Q-1.26 45.74 0 40 Z" fill="#f5c542"/>
+    <path d="M-12 -2 Q-14 30 -13 84" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- two flutes clinking -->
+  <use href="#flute" x="156" y="66" width="32" height="108" transform="rotate(14 172 120)"/>
+  <use href="#flute" x="190" y="66" width="32" height="108" transform="rotate(-14 206 120)"/>
+  <path d="M189 47 Q190.62 54.38 198 56 Q190.62 57.62 189 65 Q187.38 57.62 180 56 Q187.38 54.38 189 47 Z" fill="#ffffff"/>
+  <path d="M176 42 Q176.72 45.28 180 46 Q176.72 46.72 176 50 Q175.28 46.72 172 46 Q175.28 45.28 176 42 Z" fill="#ffe08a"/><path d="M204 39.5 Q204.81 43.19 208.5 44 Q204.81 44.81 204 48.5 Q203.19 44.81 199.5 44 Q203.19 43.19 204 39.5 Z" fill="#ffe08a"/>
+  <!-- streamers and confetti on the ground -->
+  <path d="M8 168 q10 -16 20 -4 t20 -2 t18 -6" fill="none" stroke="#ff7ac6" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M120 172 q8 -14 18 -4 t18 0" fill="none" stroke="#6fd3ff" stroke-width="3.5" stroke-linecap="round"/>
+  <g><rect x="22" y="146" width="9" height="5" rx="1.5" fill="#f5c542" transform="rotate(30 26 148)"/>
+     <rect x="48" y="138" width="9" height="5" rx="1.5" fill="#6fd3ff" transform="rotate(-20 52 140)"/>
+     <rect x="136" y="150" width="9" height="5" rx="1.5" fill="#ff7ac6" transform="rotate(60 140 152)"/>
+     <circle cx="14" cy="128" r="3" fill="#f5c542"/><circle cx="150" cy="134" r="3" fill="#ffffff"/><circle cx="232" cy="150" r="3" fill="#ff7ac6"/>
+     <circle cx="38" cy="120" r="2.5" fill="#ff7ac6"/><circle cx="226" cy="96" r="2.5" fill="#f5c542"/></g>
+</svg>

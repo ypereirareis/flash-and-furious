@@ -45,7 +45,7 @@ test('settings: tablet on and photos off by default, one journal entry per chang
   await server.settings({ photoDeco: false });
   let s = await server.json('/api/settings');
   assert.equal(s.screenDeco, true);
-  assert.deepEqual(s.decoThemes.sort(), ['birthday', 'christmas', 'halloween', 'wedding']);
+  assert.deepEqual(s.decoThemes.sort(), ['birthday', 'christmas', 'halloween', 'newyear', 'wedding']);
   s = await server.settings({ screenDeco: false, photoDeco: true });
   assert.deepEqual([s.screenDeco, s.photoDeco], [false, true]);
   const recent = (await server.json('/api/journal?limit=2')).entries.map((e) => e.message).sort();

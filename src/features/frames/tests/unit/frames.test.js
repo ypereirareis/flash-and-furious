@@ -43,7 +43,7 @@ const pixel = async (file, x, y) => {
 
 test('list: the frames of the frames/ folder, with their <title> as label', async () => {
   const list = await frames.list();
-  assert.deepEqual(list.map((f) => f.id), ['01-polaroid', '02-party', '03-cinema', '04-elegant']);
+  assert.deepEqual(list.map((f) => f.id), ['01-polaroid', '02-party', '03-cinema', '04-elegant', '05-newyear']);
   for (const f of list) assert.ok(f.label && fs.existsSync(f.file) && f.mtime > 0, f.id);
   assert.equal((await frames.get('02-party')).id, '02-party');
   assert.equal(await frames.get('nope'), null);

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 130">
+  <!-- fireworks -->
+  <g stroke="#f5c542" stroke-width="4" stroke-linecap="round">
+  <path d="M68.9 54.0 L102.0 54.0"/>
+  <path d="M67.6 59.6 L90.0 70.4"/>
+  <path d="M64.0 64.1 L84.7 90.0"/>
+  <path d="M58.9 66.6 L64.4 90.8"/>
+  <path d="M53.1 66.6 L45.8 98.8"/>
+  <path d="M48.0 64.1 L32.5 83.5"/>
+  <path d="M44.4 59.6 L14.6 74.0"/>
+  <path d="M43.1 54.0 L18.3 54.0"/>
+  <path d="M44.4 48.4 L14.6 34.0"/>
+  <path d="M48.0 43.9 L32.5 24.5"/>
+  <path d="M53.1 41.4 L45.8 9.2"/>
+  <path d="M58.9 41.4 L64.4 17.2"/>
+  <path d="M64.0 43.9 L84.7 18.0"/>
+  <path d="M67.6 48.4 L90.0 37.6"/>
+  </g>
+  <g fill="#ffe08a"><circle cx="108.4" cy="54.0" r="3.0"/><circle cx="95.8" cy="73.1" r="3.0"/><circle cx="88.7" cy="95.0" r="3.0"/><circle cx="65.8" cy="97.0" r="3.0"/><circle cx="44.3" cy="105.1" r="3.0"/><circle cx="28.5" cy="88.5" r="3.0"/><circle cx="8.8" cy="76.7" r="3.0"/><circle cx="11.9" cy="54.0" r="3.0"/><circle cx="8.8" cy="31.3" r="3.0"/><circle cx="28.5" cy="19.5" r="3.0"/><circle cx="44.3" cy="2.9" r="3.0"/><circle cx="65.8" cy="11.0" r="3.0"/><circle cx="88.7" cy="13.0" r="3.0"/><circle cx="95.8" cy="34.9" r="3.0"/></g>
+  <circle cx="56" cy="54" r="4.4" fill="#ffffff"/>
+  <g stroke="#ff7ac6" stroke-width="3.2" stroke-linecap="round">
+  <path d="M158.3 37.2 L179.7 40.2"/>
+  <path d="M156.6 41.2 L169.4 51.1"/>
+  <path d="M153.1 43.8 L161.2 63.8"/>
+  <path d="M148.8 44.3 L146.6 60.4"/>
+  <path d="M144.8 42.6 L131.5 59.6"/>
+  <path d="M142.2 39.1 L127.2 45.2"/>
+  <path d="M141.7 34.8 L120.3 31.8"/>
+  <path d="M143.4 30.8 L130.6 20.9"/>
+  <path d="M146.9 28.2 L138.8 8.2"/>
+  <path d="M151.2 27.7 L153.4 11.6"/>
+  <path d="M155.2 29.4 L168.5 12.4"/>
+  <path d="M157.8 32.9 L172.8 26.8"/>
+  </g>
+  <g fill="#ffffff"><circle cx="184.8" cy="40.9" r="2.4"/><circle cx="173.4" cy="54.3" r="2.4"/><circle cx="163.2" cy="68.6" r="2.4"/><circle cx="145.9" cy="65.4" r="2.4"/><circle cx="128.4" cy="63.7" r="2.4"/><circle cx="122.4" cy="47.1" r="2.4"/><circle cx="115.2" cy="31.1" r="2.4"/><circle cx="126.6" cy="17.7" r="2.4"/><circle cx="136.8" cy="3.4" r="2.4"/><circle cx="154.1" cy="6.6" r="2.4"/><circle cx="171.6" cy="8.3" r="2.4"/><circle cx="177.6" cy="24.9" r="2.4"/></g>
+  <circle cx="150" cy="36" r="3.5" fill="#ffffff"/>
+  <g stroke="#6fd3ff" stroke-width="2.6" stroke-linecap="round">
+  <path d="M133.6 98.4 L148.0 99.4"/>
+  <path d="M132.3 101.6 L140.6 108.5"/>
+  <path d="M129.4 103.4 L132.8 117.4"/>
+  <path d="M125.9 103.2 L121.9 113.2"/>
+  <path d="M123.3 101.0 L111.0 108.6"/>
+  <path d="M122.4 97.6 L111.6 96.9"/>
+  <path d="M123.7 94.4 L112.7 85.1"/>
+  <path d="M126.6 92.6 L124.0 82.1"/>
+  <path d="M130.1 92.8 L135.5 79.5"/>
+  <path d="M132.7 95.0 L141.9 89.3"/>
+  </g>
+  <g fill="#ffffff"><circle cx="152.1" cy="99.7" r="2.0"/><circle cx="143.7" cy="111.2" r="2.0"/><circle cx="133.8" cy="121.4" r="2.0"/><circle cx="120.3" cy="117.1" r="2.0"/><circle cx="107.5" cy="110.8" r="2.0"/><circle cx="107.5" cy="96.6" r="2.0"/><circle cx="109.5" cy="82.5" r="2.0"/><circle cx="123.0" cy="78.1" r="2.0"/><circle cx="137.1" cy="75.6" r="2.0"/><circle cx="145.4" cy="87.1" r="2.0"/></g>
+  <circle cx="128" cy="98" r="2.9" fill="#ffffff"/>
+  <!-- sparkles -->
+  <path d="M196 72 Q197.44 78.56 204 80 Q197.44 81.44 196 88 Q194.56 81.44 188 80 Q194.56 78.56 196 72 Z" fill="#ffffff"/>
+  <path d="M104 10 Q105.08 14.92 110 16 Q105.08 17.08 104 22 Q102.92 17.08 98 16 Q102.92 14.92 104 10 Z" fill="#ffe08a"/>
+  <path d="M20 110 Q21.08 114.92 26 116 Q21.08 117.08 20 122 Q18.92 117.08 14 116 Q18.92 114.92 20 110 Z" fill="#ffffff"/>
+  <path d="M206 9 Q206.9 13.1 211 14 Q206.9 14.9 206 19 Q205.1 14.9 201 14 Q205.1 13.1 206 9 Z" fill="#ffe08a"/>
+  <g fill="#ffffff"><circle cx="96" cy="64" r="2"/><circle cx="184" cy="110" r="2"/><circle cx="12" cy="10" r="2"/></g>
+</svg>
