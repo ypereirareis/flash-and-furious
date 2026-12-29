@@ -37,8 +37,11 @@ FROM alpine:${ALPINE_VERSION} AS runtime
 # app and reaps orphan processes.
 # Package versions are not pinned: exact versions disappear from the Alpine repositories with
 # every security update, which would break the build. ALPINE_VERSION fixes the Alpine release.
-# hadolint ignore=DL3018
-RUN apk add --no-cache libstdc++ libgcc gphoto2 tzdata font-dejavu util-linux-misc setpriv tini
+# apk upgrade: the packages of the base image itself (busybox, openssl…) get the security fixes
+# published since that image was built.
+# hadolint ignore=DL3017,DL3018
+RUN apk upgrade --no-cache \
+ && apk add --no-cache libstdc++ libgcc gphoto2 tzdata font-dejavu util-linux-misc setpriv tini
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 
 WORKDIR /app
