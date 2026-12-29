@@ -24,6 +24,8 @@ const FAKE_GPHOTO = path.join(ROOT, 'tests', 'fake-camera', 'gphoto2');
 fs.mkdirSync(path.join(WORK, 'logs'), { recursive: true });
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Password of the test servers (APP_PASSWORD, required); the helpers log in with it
+const PASSWORD = 'test-password';
 let nextPort = 4100 + Math.floor(Math.random() * 500) * 2;
 
 // Servers still running at the end of a test file (a test that failed before stopping its
@@ -146,6 +148,7 @@ async function startServer(name, { env = {}, dirs = null, waitCamera = true } = 
       FEATURES_DIR: [path.join(ROOT, 'src', 'features'), path.join(__dirname, 'modules')].join(path.delimiter),
       PUID: process.env.PUID || '',
       PGID: process.env.PGID || '',
+      APP_PASSWORD: PASSWORD,
       ...(REAL ? {} : { GPHOTO_BIN: FAKE_GPHOTO, FAKE_CAMERA_DIR: camera.dir }),
       ...env,
     },
@@ -167,8 +170,16 @@ async function startServer(name, { env = {}, dirs = null, waitCamera = true } = 
     dirs: { base },
     cacheDir: path.join(photosDir, '.cache'),
     originalsDir: path.join(photosDir, 'originals'),
-    api: (p, opts) => fetch(url + p, opts),
-    json: async (p, opts) => (await fetch(url + p, opts)).json(),
+    cookie: null, // session cookie, after login()
+    api: (p, opts = {}) => fetch(url + p, { ...opts, headers: { ...(server.cookie ? { cookie: server.cookie } : {}), ...opts.headers } }),
+    json: async (p, opts) => (await server.api(p, opts)).json(),
+    /** Logs in with the password (the session cookie is then sent with every request). */
+    login: async (password = PASSWORD) => {
+      const r = await fetch(`${url}/api/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password }) });
+      const set = r.headers.get('set-cookie');
+      if (r.ok && set) server.cookie = set.split(';')[0];
+      return r;
+    },
     status: (probe = false) => server.json(`/api/status${probe ? '?probe=1' : ''}`),
     settings: (patch) => server.json('/api/settings', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(patch) }),
     /** Stops the server with a signal and waits for it to exit. */
@@ -180,17 +191,18 @@ async function startServer(name, { env = {}, dirs = null, waitCamera = true } = 
   };
   running.add(server);
   exited.then(() => running.delete(server));
-  await waitFor(() => server.api('/api/status').then((r) => r.ok), { what: `server ${name} to start` });
-  server.events = await listen(url);
+  await waitFor(() => fetch(`${url}/api/session`).then((r) => r.ok), { what: `server ${name} to start` });
+  await server.login(env.APP_PASSWORD || PASSWORD);
+  server.events = await listen(url, server.cookie);
   if (waitCamera) await waitFor(async () => { const s = await server.status(); return s.camera && !s.error; }, { timeout: 20000, what: 'the camera' });
   return server;
 }
 
 /** Collects the server events (Server-Sent Events, like the tablet). */
-async function listen(url) {
+async function listen(url, cookie) {
   const events = [];
   const ctrl = new AbortController();
-  const res = await fetch(`${url}/api/events`, { signal: ctrl.signal });
+  const res = await fetch(`${url}/api/events`, { signal: ctrl.signal, headers: cookie ? { cookie } : {} });
   (async () => {
     const dec = new TextDecoder();
     let buf = '';
@@ -286,6 +298,6 @@ async function colourAt(file, fx, fy) {
 const isGrey = ([r, g, b]) => Math.max(r, g, b) - Math.min(r, g, b) <= 4;
 
 module.exports = {
-  CAMERA, REAL, WORK, FIXTURES, fakeOnly, sleep, waitFor, photos, startServer, shoot, waitFullSize, media,
+  CAMERA, REAL, WORK, FIXTURES, ROOT, PASSWORD, fakeOnly, sleep, waitFor, photos, startServer, shoot, waitFullSize, media,
   orientedSize, colourAt, isGrey, recordTiming,
 };

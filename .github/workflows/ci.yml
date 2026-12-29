@@ -67,18 +67,23 @@ jobs:
       - name: Start the app (without a camera)
         run: |
           mkdir -p "$RUNNER_TEMP/photos"
-          docker run -d --name app -p 3000:3000 -e DEFAULT_LANG=en \
+          docker run -d --name app -p 3000:3000 -e DEFAULT_LANG=en -e APP_PASSWORD=smoke-test \
             -e PUID="$(id -u)" -e PGID="$(id -g)" -v "$RUNNER_TEMP/photos:/app/photos" flash-and-furious:ci
       - name: Smoke test
-        run: ./scripts/smoke-test.sh http://localhost:3000
+        run: APP_PASSWORD=smoke-test ./scripts/smoke-test.sh http://localhost:3000
+      - name: The app does not start without APP_PASSWORD
+        run: |
+          docker run --name nopassword -e DEFAULT_LANG=en flash-and-furious:ci && exit 1
+          docker logs nopassword 2>&1 | grep -F 'APP_PASSWORD is required'
       - name: Photos folder prepared by the entrypoint
         run: test -d "$RUNNER_TEMP/photos/originals" && test -d "$RUNNER_TEMP/photos/.cache"
       - name: Storage problems block photos (no photos folder mounted)
         run: |
-          docker run -d --name nostorage -p 3001:3000 -e DEFAULT_LANG=en flash-and-furious:ci
-          for _ in $(seq 1 30); do curl -fsS localhost:3001/api/status >/dev/null 2>&1 && break; sleep 1; done
-          curl -fsS localhost:3001/api/status | grep -F 'Photo storage'
-          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:3001/api/shoot)" = 503
+          docker run -d --name nostorage -p 3001:3000 -e DEFAULT_LANG=en -e APP_PASSWORD=smoke-test flash-and-furious:ci
+          for _ in $(seq 1 30); do curl -fsS localhost:3001/api/session >/dev/null 2>&1 && break; sleep 1; done
+          curl -fsS -c jar -H 'Content-Type: application/json' -d '{"password":"smoke-test"}' localhost:3001/api/login
+          curl -fsS -b jar localhost:3001/api/status | grep -F 'Photo storage'
+          test "$(curl -s -b jar -o /dev/null -w '%{http_code}' -X POST localhost:3001/api/shoot)" = 503
       - name: App logs
         if: always()
         run: docker logs app; docker logs nostorage || true
