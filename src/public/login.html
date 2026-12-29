@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" />
+  <title>Flash &amp; Furious</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="themes.css" />
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <main class="login">
+    <form id="loginForm" class="login-card" autocomplete="off">
+      <h1>📸 Flash &amp; Furious</h1>
+      <label for="password" data-i18n="auth.password">Password</label>
+      <input id="password" name="password" type="password" required autofocus autocomplete="current-password" />
+      <button type="submit" id="loginBtn" data-i18n="auth.submit">Enter</button>
+      <p id="loginError" class="login-error" role="alert" hidden></p>
+    </form>
+  </main>
+  <script src="i18n.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

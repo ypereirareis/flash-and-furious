@@ -6,10 +6,11 @@ Tested with a **Canon EOS 1000D**. The interface is available in English and Fre
 ## Getting started
 
 ```bash
+cp .env.example .env   # then set APP_PASSWORD in .env (required)
 docker compose up -d --build
 ```
 
-On the tablet (same Wi-Fi network as the host): `http://<host-ip>:3000`.
+On the tablet (same Wi-Fi network as the host): `http://<host-ip>:3000`, then the [password](#password).
 Use ⛶ to go full screen, or "Add to Home Screen".
 
 Photos are copied to `./data/photos/` by default (see [Photos folder](#photos-folder) to use another folder or an external disk).
@@ -20,7 +21,7 @@ and no image is kept in its browser cache (`Cache-Control: no-store` on every re
 
 | Folder | What |
 |---|---|
-| `src/server/` | the Node.js server (camera, photos, settings, journal, the loader of the modules) |
+| `src/server/` | the Node.js server (camera, photos, settings, journal, password, the loader of the modules) |
 | `src/public/` | the pages: tablet, `/admin`, slideshow, their texts (`locales/`) |
 | `src/features/` | the [feature modules](#feature-modules), each with its code, screen files, texts, images and tests |
 | `data/` | created while the booth is used, never committed: `photos/` (default photos folder), `config/` (settings, journal) |
@@ -73,8 +74,21 @@ PHOTOS_EXTERNAL=true
 | `http://<host-ip>:3000/slideshow` | a screen / TV | photos in a loop, 3 s each, crossfade and slow zoom; new photos are shown first (4K version, 3840 px) |
 
 `/admin` settings are saved in `data/config/settings.json` (kept across restarts) and applied immediately
-on every tablet. The `/admin` page is not password-protected: only use the app on a trusted local network,
-and don't give its address to guests.
+on every tablet. The three pages ask for the same [password](#password).
+
+## Password
+
+The tablet, `/admin` and the slideshow ask for a password, the same for all of them: `APP_PASSWORD` in `.env`,
+**required** (`docker compose up` refuses to start without it, and so does the app).
+
+- Typed once on a device, it is valid for **12 hours** (`SESSION_HOURS`), then asked again. A restart of the app does
+  not log the devices out; changing `APP_PASSWORD` logs all of them out.
+- Without it, the pages go to a login page, then back to the page asked for; the photos, live view and the API answer 401.
+- Logins and wrong passwords are written in the [event journal](#event-journal), with the device's address.
+  10 wrong passwords in a row from a device: it has to wait 15 minutes.
+
+It is a minimal protection, against guests wandering into `/admin` or the photos, for a local network:
+the connection is plain HTTP and the password is the same for everyone. Don't use the app on a public network.
 
 ## Language
 
@@ -278,6 +292,8 @@ The admin page adapts by itself: help texts provided by the driver, sections hid
 
 | Variable | Default | Role |
 |---|---|---|
+| `APP_PASSWORD` | (required) | [Password](#password) of the tablet, `/admin` and the slideshow |
+| `SESSION_HOURS` | 12 | How long a device stays logged in, in hours |
 | `DEFAULT_LANG` | fr (`en` without docker-compose) | Default UI language, then changeable in `/admin` |
 | `DEFAULT_DELAY` | 3 | Countdown duration (s) |
 | `LOOK_MESSAGE` | translated text | First message: look at the lens, not the screen (empty = none) |
@@ -370,7 +386,7 @@ is only built on GitHub to be tested and scanned, then thrown away.
 |---|---|---|
 | Lint | JavaScript syntax, translations (same keys in every language, every used key exists), ShellCheck, hadolint | `node scripts/check-i18n.js` |
 | Unit tests | `tests/unit/` in the app image (the functional tests are run by hand: too long for every pull request) | `./scripts/test.sh unit` |
-| Docker build & smoke test | builds the image, starts it without a camera and checks pages, API, translations, frame rendering and cache headers | `./scripts/smoke-test.sh` (against a running instance) |
+| Docker build & smoke test | builds the image, starts it without a camera and checks the password, pages, API, translations, frame rendering and cache headers | `APP_PASSWORD=… ./scripts/smoke-test.sh` (against a running instance) |
 | Trivy | fails on fixable HIGH / CRITICAL vulnerabilities in the image (also runs every Monday) | see `ci.yml` |
 | CodeQL analysis | static security analysis of the JavaScript code (results in Security > Code scanning) | |
 
@@ -381,6 +397,10 @@ rebuilt when `package.json` or `package-lock.json` change.
 
 ## API
 
+Everything but the login asks for a session (cookie given by `POST /api/login`), otherwise 401: see [Password](#password).
+
+- `POST /api/login` `{ "password" }`: opens a session (HttpOnly cookie, `SESSION_HOURS`); `POST /api/logout`: closes it
+- `GET /api/session`: logged in or not, until when, and the language and theme of the login page (public)
 - `GET /api/status`: camera detected or not, shot in progress
 - `POST /api/shoot`: takes a photo (with the `/admin` settings)
 - `GET /api/settings`, `PUT /api/settings` `{ "mirror", "live", "theme", "lang" }` and those of the active modules

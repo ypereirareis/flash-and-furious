@@ -140,6 +140,14 @@
     "newyear": "Jour de l'an",
     "pastel": "Pastel clair"
   },
+  "auth": {
+    "password": "Mot de passe",
+    "submit": "Entrer",
+    "wrong": "Mot de passe incorrect.",
+    "required": "Mot de passe requis : reconnectez-vous.",
+    "tooMany": "Trop d'essais : réessayez dans quelques minutes.",
+    "unreachable": "Le photobooth est injoignable."
+  },
   "journal": {
     "open": "Journal",
     "title": "Journal des événements",
@@ -167,6 +175,8 @@
     "storageBlocked": "{reason}",
     "storageOk": "Stockage des photos de nouveau disponible",
     "rateLimited": "Trop de requêtes depuis l'appareil {ip} : refusées pendant une minute",
+    "login": "Connexion depuis l'appareil {ip}",
+    "loginFailed": "Mauvais mot de passe saisi sur l'appareil {ip}",
     "settingTheme": "Thème : {value}",
     "settingLiveOn": "Live view pendant le compte à rebours : activé",
     "settingLiveOff": "Live view pendant le compte à rebours : désactivé",

@@ -19,6 +19,16 @@ const journal = require('./journal');
 let shuttingDown = false; // set by SIGTERM / SIGINT (clean stop)
 const { IMAGE_RE, safeName, timestamp, toDto, lanAddresses } = require('./photos');
 const { cleanCache } = require('./cache');
+const auth = require('./auth');
+
+// Password of the tablet, /admin and the slideshow: required, the app does not start without it
+let AUTH;
+try {
+  AUTH = auth.configFromEnv();
+} catch (err) {
+  console.error(`[auth] ${err.message}`);
+  process.exit(1);
+}
 
 const PORT = Number(process.env.PORT || 3000);
 const PHOTOS_DIR = path.resolve(process.env.PHOTOS_DIR || path.join(__dirname, '..', 'photos'));
@@ -608,6 +618,18 @@ app.use(
     },
   })
 );
+// Password: without a session, pages go to /login and the rest answers 401 (see auth.js)
+const access = auth.create({
+  ...AUTH,
+  express,
+  rateLimit,
+  message: (key) => tr(key),
+  publicInfo: () => ({ lang: settings.get().lang, theme: settings.get().theme }),
+  onLogin: (req) => journal.add('info', 'system', 'journal.login', { ip: req.ip }),
+  onFailure: (req) => journal.add('warning', 'system', 'journal.loginFailed', { ip: req.ip }),
+});
+app.use(access.router());
+app.use(access.middleware);
 const STATIC_OPTIONS = { extensions: ['html'], cacheControl: false, etag: false, lastModified: false };
 // Texts for the browser: the app's and those of the feature modules
 app.get('/locales/:lang.json', (req, res) => (i18n.isValid(req.params.lang) ? res.json(i18n.dict(req.params.lang)) : res.sendStatus(404)));

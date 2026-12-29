@@ -33,6 +33,10 @@ services:
       # 189 = USB devices (camera access only, no --privileged)
       - "c 189:* rmw"
     environment:
+      # Password of the tablet, /admin and the slideshow (required, set in .env), and how long a
+      # device stays logged in, in hours
+      - APP_PASSWORD=${APP_PASSWORD:?set APP_PASSWORD in .env (password of the tablet, /admin and the slideshow)}
+      - SESSION_HOURS=${SESSION_HOURS:-12}
       - TZ=${TZ:-Europe/Paris}
       - FRAME_TITLE=${FRAME_TITLE:-Flash & Furious}
       # Default UI language (en, fr); can then be changed in /admin
