@@ -6,7 +6,8 @@
   let next = '/';
   try {
     const asked = new URL(new URLSearchParams(location.search).get('next') || '/', location.origin);
-    if (asked.origin === location.origin) next = asked.pathname + asked.search + asked.hash;
+    // the #… of the page (/#gallery) is not sent to the server: the browser keeps it on /login after the redirect
+    if (asked.origin === location.origin) next = asked.pathname + asked.search + (asked.hash || location.hash);
   } catch (_) { /* not a URL: home page */ }
   let info = {};
   try { info = await fetch('/api/session').then((r) => r.json()); } catch (_) { /* defaults */ }
