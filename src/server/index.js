@@ -627,6 +627,7 @@ const access = auth.create({
   publicInfo: () => ({ lang: settings.get().lang, theme: settings.get().theme }),
   onLogin: (req) => journal.add('info', 'system', 'journal.login', { ip: req.ip }),
   onFailure: (req) => journal.add('warning', 'system', 'journal.loginFailed', { ip: req.ip }),
+  onLogout: (req) => journal.add('info', 'system', 'journal.logout', { ip: req.ip }),
 });
 app.use(access.router());
 app.use(access.middleware);

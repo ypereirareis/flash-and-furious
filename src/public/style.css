@@ -250,6 +250,11 @@ body { display: flex; flex-direction: column; }
 .side-top { display: flex; align-items: center; gap: 10px; width: 100%; }
 .side-top .status { flex: 1; min-width: 0; max-width: none; padding: 12px 14px; font-size: 16px; }
 .side-top .icon-btn { width: 58px; height: 58px; background: var(--panel-strong); }
+/* side column (landscape): the buttons (full screen, log out) on top, the status below on its own line */
+@media (orientation: landscape) {
+  .side-top { flex-wrap: wrap; justify-content: flex-end; }
+  .side-top .status { order: 1; flex-basis: 100%; }
+}
 .side-bottom { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
 .big-btn.gallery-btn { background: linear-gradient(135deg, var(--sky), var(--lilac)); color: #1b1240; box-shadow: 0 6px 20px rgba(120, 150, 255, .35); }
 .gallery-btn .badge { color: inherit; opacity: .75; font-size: 20px; }

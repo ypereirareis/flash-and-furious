@@ -146,7 +146,9 @@
     "wrong": "Wrong password.",
     "required": "Password required: log in again.",
     "tooMany": "Too many attempts: try again in a few minutes.",
-    "unreachable": "The photobooth cannot be reached."
+    "unreachable": "The photobooth cannot be reached.",
+    "logout": "Log out",
+    "logoutConfirm": "Log out of this device? The password will be asked again."
   },
   "journal": {
     "open": "Journal",
@@ -177,6 +179,7 @@
     "rateLimited": "Too many requests from the device {ip}: refused for a minute",
     "login": "Logged in from the device {ip}",
     "loginFailed": "Wrong password typed on the device {ip}",
+    "logout": "Logged out from the device {ip}",
     "settingTheme": "Theme: {value}",
     "settingLiveOn": "Live view during the countdown: on",
     "settingLiveOff": "Live view during the countdown: off",

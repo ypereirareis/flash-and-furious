@@ -90,10 +90,11 @@ const isPublic = (p) => PUBLIC_PATHS.has(p) || PUBLIC_PREFIXES.some((prefix) => 
  * @param {number} o.hours        session length
  * @param {function} o.onLogin    (req) called after a successful login (journal)
  * @param {function} o.onFailure  (req) called after a wrong password (journal)
+ * @param {function} o.onLogout   (req) called after a logout (journal)
  * @param {function} o.message    (key) translated message for the JSON answers
  * @param {function} o.publicInfo () what the login page shows before the login: { lang, theme }
  */
-function create({ password, hours, onLogin = () => {}, onFailure = () => {}, message = (k) => k, publicInfo = () => ({}), express, rateLimit }) {
+function create({ password, hours, onLogin = () => {}, onFailure = () => {}, onLogout = () => {}, message = (k) => k, publicInfo = () => ({}), express, rateLimit }) {
   const key = keyOf(password);
   const passwordMatches = passwordChecker(password);
   const maxAge = Math.round(hours * 3600 * 1000);
@@ -131,7 +132,8 @@ function create({ password, hours, onLogin = () => {}, onFailure = () => {}, mes
       res.json({ ok: true, expires });
     });
 
-    r.post('/api/logout', (_req, res) => {
+    r.post('/api/logout', (req, res) => {
+      if (session(req)) onLogout(req); // a device not logged in has nothing to log out of: not journaled
       res.clearCookie(COOKIE, { httpOnly: true, sameSite: 'strict', path: '/' });
       res.json({ ok: true });
     });

@@ -68,6 +68,15 @@ test('password: nothing without it, everything with it', { skip: fakeOnly }, asy
     // a forged or altered cookie is refused
     assert.equal((await anon('/api/settings', { headers: { cookie: `${server.cookie}x` } })).status, 401);
     assert.equal((await anon('/api/settings', { headers: { cookie: `ff_session=${Date.now() + 1e9}.${'a'.repeat(43)}` } })).status, 401);
+
+    // log out: the browser drops the cookie, the journal tells it (not for a device that was not logged in)
+    assert.equal((await anon('/api/logout', { method: 'POST' })).status, 200);
+    assert.ok(!(await server.json('/api/journal?limit=20')).entries.some((e) => /Logged out/.test(e.message)));
+    const out = await server.api('/api/logout', { method: 'POST' });
+    assert.equal(out.status, 200);
+    assert.match(out.headers.get('set-cookie') || '', /ff_session=;.*Expires=Thu, 01 Jan 1970/i);
+    const after = await server.json('/api/journal?limit=20');
+    assert.ok(after.entries.some((e) => /Logged out/.test(e.message)), 'logout in the journal');
   } finally {
     await server.stop();
   }
