@@ -36,15 +36,22 @@ function configFromEnv(env = process.env) {
   return { password, hours: Number.isFinite(hours) && hours > 0 ? Math.min(hours, 24 * 30) : DEFAULT_HOURS };
 }
 
-const digest = (s) => crypto.createHash('sha256').update(String(s)).digest();
+// scrypt: a slow key derivation, so that a password cannot be found by trying many quickly
+const scrypt = (value, salt) => crypto.scryptSync(String(value), salt, 32);
 
-/** Same password? Compared in constant time (digests of the same length). */
-function passwordMatches(given, password) {
-  return typeof given === 'string' && crypto.timingSafeEqual(digest(given), digest(password));
+/**
+ * Password check: (given) => true when it is the password. The password is only kept derived
+ * (random salt); the attempt is derived the same way and compared in constant time.
+ */
+function passwordChecker(password) {
+  const salt = crypto.randomBytes(16);
+  const expected = scrypt(password, salt);
+  return (given) => typeof given === 'string' && given.length <= 1024 && crypto.timingSafeEqual(scrypt(given, salt), expected);
 }
 
+/** Signing key of the sessions, derived from the password: the same after a restart. */
 function keyOf(password) {
-  return digest(`flash-and-furious-session\0${password}`);
+  return scrypt(password, 'flash-and-furious-session');
 }
 
 function sign(key, expires) {
@@ -77,11 +84,6 @@ function readCookie(header, name) {
 
 const isPublic = (p) => PUBLIC_PATHS.has(p) || PUBLIC_PREFIXES.some((prefix) => p.startsWith(prefix));
 
-/** Where to go back after logging in: a path of this server only (no open redirect). */
-function safeNext(next) {
-  return typeof next === 'string' && /^\/(?![/\\])/.test(next) ? next : '/';
-}
-
 /**
  * @param {object} o
  * @param {string} o.password
@@ -93,6 +95,7 @@ function safeNext(next) {
  */
 function create({ password, hours, onLogin = () => {}, onFailure = () => {}, message = (k) => k, publicInfo = () => ({}), express, rateLimit }) {
   const key = keyOf(password);
+  const passwordMatches = passwordChecker(password);
   const maxAge = Math.round(hours * 3600 * 1000);
 
   const session = (req) => verify(key, readCookie(req.headers.cookie, COOKIE));
@@ -118,14 +121,14 @@ function create({ password, hours, onLogin = () => {}, onFailure = () => {}, mes
     });
 
     r.post('/api/login', limiter, (req, res) => {
-      if (!passwordMatches(req.body && req.body.password, password)) {
+      if (!passwordMatches(req.body && req.body.password)) {
         onFailure(req);
         return res.status(401).json({ error: message('auth.wrong') });
       }
       const expires = Date.now() + maxAge;
       res.cookie(COOKIE, token(key, expires), { httpOnly: true, sameSite: 'strict', path: '/', maxAge });
       onLogin(req);
-      res.json({ ok: true, expires, next: safeNext(req.body.next) });
+      res.json({ ok: true, expires });
     });
 
     r.post('/api/logout', (_req, res) => {
@@ -145,4 +148,4 @@ function create({ password, hours, onLogin = () => {}, onFailure = () => {}, mes
   return { middleware, router, session };
 }
 
-module.exports = { create, configFromEnv, passwordMatches, keyOf, token, verify, readCookie, isPublic, safeNext, COOKIE, DEFAULT_HOURS };
+module.exports = { create, configFromEnv, passwordChecker, keyOf, token, verify, readCookie, isPublic, COOKIE, DEFAULT_HOURS };

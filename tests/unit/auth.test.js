@@ -15,11 +15,13 @@ test('APP_PASSWORD is required; session length 12 h by default', () => {
 });
 
 test('password: exact match only', () => {
-  assert.ok(auth.passwordMatches('secret', 'secret'));
-  assert.ok(!auth.passwordMatches('Secret', 'secret'));
-  assert.ok(!auth.passwordMatches('', 'secret'));
-  assert.ok(!auth.passwordMatches(undefined, 'secret'));
-  assert.ok(!auth.passwordMatches({ length: 6 }, 'secret'));
+  const matches = auth.passwordChecker('secret');
+  assert.ok(matches('secret'));
+  assert.ok(!matches('Secret'));
+  assert.ok(!matches(''));
+  assert.ok(!matches(undefined));
+  assert.ok(!matches({ length: 6 }));
+  assert.ok(!matches('x'.repeat(5000)), 'too long');
 });
 
 test('session token: valid until it expires, cannot be extended or forged', () => {
@@ -48,10 +50,4 @@ test('public paths: the login page and what it needs, nothing else', () => {
   for (const p of ['/', '/admin', '/slideshow', '/api/photos', '/api/settings', '/media/view/a.jpg', '/api/live.mjpeg', '/session.js', '/app.js']) {
     assert.ok(!auth.isPublic(p), p);
   }
-});
-
-test('back to the page asked for after login, on this server only', () => {
-  assert.equal(auth.safeNext('/admin'), '/admin');
-  assert.equal(auth.safeNext('/#gallery'), '/#gallery');
-  for (const bad of ['//evil.example', '/\\evil.example', 'https://evil.example', '', undefined, 42]) assert.equal(auth.safeNext(bad), '/', String(bad));
 });

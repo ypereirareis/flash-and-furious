@@ -2,7 +2,12 @@
 
 /* Login page: the password of the booth, then back to the page that was asked for. */
 (async () => {
-  const next = new URLSearchParams(location.search).get('next') || '/';
+  // back to the page asked for: a path of this server only (not "//other.site" nor "javascript:")
+  let next = '/';
+  try {
+    const asked = new URL(new URLSearchParams(location.search).get('next') || '/', location.origin);
+    if (asked.origin === location.origin) next = asked.pathname + asked.search + asked.hash;
+  } catch (_) { /* not a URL: home page */ }
   let info = {};
   try { info = await fetch('/api/session').then((r) => r.json()); } catch (_) { /* defaults */ }
   if (info.theme) document.documentElement.dataset.theme = info.theme;
@@ -20,10 +25,10 @@
     error.hidden = true;
     try {
       const r = await fetch('/api/login', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: input.value, next }),
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: input.value }),
       });
       const body = await r.json().catch(() => ({}));
-      if (r.ok) return location.replace(body.next || '/');
+      if (r.ok) return location.replace(next);
       error.textContent = body.error || t('auth.wrong');
     } catch (_) {
       error.textContent = t('auth.unreachable');
