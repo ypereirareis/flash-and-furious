@@ -1,0 +1,39 @@
+/* Accessories module: button and choice of the tablet, card of /admin */
+.big-btn.acc-btn { height: 64px; font-size: 22px; background: var(--panel-strong); color: var(--text);
+  box-shadow: inset 0 0 0 2px var(--line); overflow: hidden; }
+.big-btn.acc-btn[hidden] { display: none; }
+.big-btn.acc-btn.active { background: linear-gradient(135deg, var(--sun), var(--coral)); color: #2a1450; box-shadow: 0 6px 20px rgba(0, 0, 0, .35); }
+.acc-btn .acc-icon { font-size: 28px; }
+.acc-btn .acc-label { overflow: hidden; text-overflow: ellipsis; }
+@media (orientation: portrait) {
+  .big-btn.acc-btn { order: 1; width: 230px; }
+}
+
+.acc-panel { position: fixed; inset: 0; z-index: 35; display: grid; place-items: center; background: rgba(var(--shade), .8); padding: 20px; }
+.acc-panel[hidden] { display: none; }
+.acc-box { width: min(1100px, 100%); max-height: 100%; overflow-y: auto; background: var(--bg); border-radius: 28px; padding: 22px 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .5), inset 0 0 0 2px var(--line); }
+.acc-head { display: flex; align-items: flex-start; gap: 16px; justify-content: space-between; margin-bottom: 16px; }
+.acc-head h2 { margin: 0; font-size: 30px; }
+.acc-head p { margin: 4px 0 0; color: var(--muted); font-size: 18px; }
+.acc-close { background: var(--coral); color: #fff; }
+.acc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.acc-tile { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 10px; border: 4px solid transparent;
+  border-radius: 22px; background: var(--panel); color: var(--text); font: inherit; cursor: pointer; }
+.acc-tile:active { transform: scale(.96); }
+.acc-tile.selected { border-color: var(--sun); background: rgba(255, 201, 74, .14); }
+.acc-tile-icon { font-size: 40px; line-height: 1; }
+.acc-tile strong { font-size: 21px; text-align: center; }
+.acc-previews { display: flex; gap: 4px; justify-content: center; min-height: 40px; }
+.acc-previews img { width: 52px; height: 40px; object-fit: contain; padding: 3px; border-radius: 10px; background: rgba(255, 255, 255, .82); }
+
+/* /admin */
+.acc-admin-sub { margin: 16px 0 8px; font-weight: 600; }
+.acc-admin-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.acc-admin-groups.off { opacity: .55; }
+.acc-admin-group { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; background: var(--panel-strong); cursor: pointer; }
+.acc-admin-group input { width: 24px; height: 24px; flex: none; }
+.acc-admin-icon { font-size: 26px; }
+.acc-admin-name { font-weight: 600; flex: 1; min-width: 0; }
+.acc-admin-group .acc-previews { flex: none; min-height: 0; }
+.acc-admin-group .acc-previews img { width: 30px; height: 26px; padding: 2px; border-radius: 7px; }

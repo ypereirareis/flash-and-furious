@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-34 14 168 44">
+<mask id="holes"><rect x="-10" y="20" width="120" height="44" fill="#fff"/>
+  <path d="M17 42 C22 35 34 36 40 43 C34 48 23 48 17 42 Z" fill="#000"/>
+  <path d="M83 42 C78 35 66 36 60 43 C66 48 77 48 83 42 Z" fill="#000"/></mask>
+<path d="M-4 34 C6 24 22 26 34 32 C42 35 46 37 50 37 C54 37 58 35 66 32 C78 26 94 24 104 34 C104 46 98 56 86 57 C74 58 64 52 58 48 C55 46 52 46 50 46 C48 46 45 46 42 48 C36 52 26 58 14 57 C2 56 -4 46 -4 34 Z" fill="#2a2140" mask="url(#holes)"/>
+<path d="M-4 34 C6 24 22 26 34 32 C42 35 46 37 50 37 C54 37 58 35 66 32 C78 26 94 24 104 34 C104 46 98 56 86 57 C74 58 64 52 58 48 C55 46 52 46 50 46 C48 46 45 46 42 48 C36 52 26 58 14 57 C2 56 -4 46 -4 34 Z" fill="none" stroke="#1d1530" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M17 42 C22 35 34 36 40 43 C34 48 23 48 17 42 Z M83 42 C78 35 66 36 60 43 C66 48 77 48 83 42 Z" fill="none" stroke="#120c20" stroke-width="2"/>
+<path d="M-4 36 C-12 40 -18 48 -20 58 M-4 38 C-10 46 -12 54 -10 64" fill="none" stroke="#2a2140" stroke-width="4" stroke-linecap="round"/>
+<path d="M-4 34 C-14 24 -24 22 -30 26 C-26 30 -26 34 -30 38 C-22 36 -16 40 -12 46 C-10 40 -8 38 -4 38 Z" fill="#2a2140" stroke="#1d1530" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M104 34 C114 24 124 22 130 26 C126 30 126 34 130 38 C122 36 116 40 112 46 C110 40 108 38 104 38 Z" fill="#2a2140" stroke="#1d1530" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

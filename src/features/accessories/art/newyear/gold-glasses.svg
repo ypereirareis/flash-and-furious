@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 14 116 52">
+<g>
+  <path d="M-2 38 L12 36" fill="none" stroke="#b8860b" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M102 38 L88 36" fill="none" stroke="#b8860b" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M42 40 Q50 35 58 40" fill="none" stroke="#b8860b" stroke-width="3.6"/>
+  <g fill="#f5c542" stroke="#b8860b" stroke-width="4.0" stroke-linejoin="round">
+    <path d="M14 30 L46 30 Q48 30 48 34 L46 50 Q45 54 40 54 L20 54 Q15 54 14 50 L12 34 Q12 30 14 30 Z"/>
+    <path d="M14 30 L46 30 Q48 30 48 34 L46 50 Q45 54 40 54 L20 54 Q15 54 14 50 L12 34 Q12 30 14 30 Z" transform="translate(100 0) scale(-1 1)"/>
+  </g>
+  <path d="M20 34 l1.6 4 l4 1.6 l-4 1.6 l-1.6 4 l-1.6 -4 l-4 -1.6 l4 -1.6 Z" fill="#fff"/><path d="M36 46 l1.6 4 l4 1.6 l-4 1.6 l-1.6 4 l-1.6 -4 l-4 -1.6 l4 -1.6 Z" fill="#fff"/><path d="M64 36 l1.6 4 l4 1.6 l-4 1.6 l-1.6 4 l-1.6 -4 l-4 -1.6 l4 -1.6 Z" fill="#fff"/><path d="M80 46 l1.6 4 l4 1.6 l-4 1.6 l-1.6 4 l-1.6 -4 l-4 -1.6 l4 -1.6 Z" fill="#fff"/><path d="M8 24 l1.6 4 l4 1.6 l-4 1.6 l-1.6 4 l-1.6 -4 l-4 -1.6 l4 -1.6 Z" fill="#fff"/><path d="M94 26 l1.6 4 l4 1.6 l-4 1.6 l-1.6 4 l-1.6 -4 l-4 -1.6 l4 -1.6 Z" fill="#fff"/><path d="M50 22 l1.6 4 l4 1.6 l-4 1.6 l-1.6 4 l-1.6 -4 l-4 -1.6 l4 -1.6 Z" fill="#fff"/>
+</g>
+</svg>
