@@ -183,7 +183,7 @@ documented in its own `README.md`:
 | [`bw`](src/features/bw/README.md) | black & white button on the tablet (the guests' choice) | — |
 | [`frames`](src/features/frames/README.md) | a frame on the photos and over live view | Frames card: frame, text |
 | [`decorations`](src/features/decorations/README.md) | the theme's drawings on the tablet and/or on the photos | Colour theme card: on the tablet, on the photos |
-| [`accessories`](src/features/accessories/README.md) | hats, beards, glasses… on every face of the photo, the group chosen on the tablet (faces found without a neural network) | Accessories card: on/off (off by default), groups offered |
+| [`accessories`](src/features/accessories/README.md) | hats, beards, glasses… on every face of the photo, the group chosen on the tablet (faces found without a neural network) | Accessories card: on/off (off by default), groups offered, reset the choice after each photo (on by default) |
 | [`download`](src/features/download/README.md) | downloading the photos from the gallery, at full quality | Download card: on/off (off by default) |
 
 **Choosing the modules**: `FEATURES` in `.env` (then `docker compose up -d`): `all` (default), `none`, or a

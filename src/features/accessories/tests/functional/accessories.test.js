@@ -29,6 +29,7 @@ test.after(() => server.stop());
 test('off by default: the choice of an old tablet page is ignored', { skip: fakeOnly }, async () => {
   const s = await server.json('/api/settings');
   assert.equal(s.accessories, false);
+  assert.equal(s.accessoryReset, true, 'the choice of the tablet is reset after each photo by default');
   const shot = await shoot(server, { accessories: 'hats' });
   assert.deepEqual(shot.errors, []);
   assert.ok(!shot.events.some((e) => e.type === 'phase' && e.phase === 'editing'), 'no processing');
@@ -69,6 +70,12 @@ test('mix and refused choices', { skip: fakeOnly }, async () => {
   assert.equal(last.message, 'Photo taken: Mix accessories (3 faces)');
   const other = await shoot(server, { accessories: 'pirates' }); // not allowed in /admin
   assert.ok(!other.events.some((e) => e.type === 'phase' && e.phase === 'editing'), 'ignored');
+  const next = await shoot(server, {}); // the next photo, the tablet back to "none"
+  assert.ok(!next.events.some((e) => e.type === 'phase' && e.phase === 'editing'), 'nothing kept on the server');
+  const kept = await server.settings({ accessoryReset: false });
+  assert.equal(kept.accessoryReset, false);
+  assert.equal((await server.json('/api/settings')).accessoryReset, false);
+  assert.ok((await server.json('/api/journal?limit=5')).entries.some((e) => e.message === 'Accessories: reset after each photo off'));
   const bad = await server.api('/api/settings', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: '{"accessoryGroups":["nope"]}' });
   assert.equal(bad.status, 400);
   assert.equal((await server.api('/api/accessories/hats/top-hat.svg')).status, 200);

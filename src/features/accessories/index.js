@@ -171,17 +171,20 @@ module.exports = function accessories(core) {
       defaults: {
         accessories: false, // the guests may add accessories to the faces
         accessoryGroups: GROUPS.map((g) => g.id), // the groups they choose from
+        accessoryReset: true, // the choice of the tablet is only for the next photo
       },
       sanitize: (s) => ({
         accessories: Boolean(s.accessories),
         accessoryGroups: Array.isArray(s.accessoryGroups)
           ? GROUPS.map((g) => g.id).filter((id) => s.accessoryGroups.includes(id))
           : GROUPS.map((g) => g.id),
+        accessoryReset: s.accessoryReset === undefined ? true : Boolean(s.accessoryReset),
       }),
     },
     settingsDto: (conf) => ({
       accessories: conf.accessories,
       accessoryGroups: conf.accessoryGroups,
+      accessoryReset: conf.accessoryReset,
       // every group, for /admin; the tablet shows the allowed ones
       accessoryChoices: groupIds().map((id) => ({
         id,
@@ -194,6 +197,7 @@ module.exports = function accessories(core) {
     settingsPatch(body) {
       const patch = {};
       if ('accessories' in body) patch.accessories = Boolean(body.accessories);
+      if ('accessoryReset' in body) patch.accessoryReset = Boolean(body.accessoryReset);
       if ('accessoryGroups' in body) {
         if (!Array.isArray(body.accessoryGroups) || body.accessoryGroups.some((id) => !groupIds().includes(id))) {
           return { error: core.tr('accessories.unknownGroup') };
@@ -204,6 +208,7 @@ module.exports = function accessories(core) {
     },
     journalSettings(old, now, add) {
       if (now.accessories !== old.accessories) add(now.accessories ? 'accessories.journal.on' : 'accessories.journal.off');
+      if (now.accessoryReset !== old.accessoryReset) add(now.accessoryReset ? 'accessories.journal.resetOn' : 'accessories.journal.resetOff');
       if (String(now.accessoryGroups) !== String(old.accessoryGroups)) {
         add('accessories.journal.groups', { groups: now.accessoryGroups.map(label).join(', ') || '—' });
       }

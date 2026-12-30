@@ -2,7 +2,7 @@
 
 /*
  * Accessories card of the admin page (module features/accessories/): offered to the guests or
- * not, and which groups.
+ * not, which groups, and whether the choice of the tablet is reset after each photo.
  * Registered in ADMIN_PARTS: admin.js calls load() at start and render(settings) on every
  * settings change, and provides save().
  */
@@ -19,19 +19,31 @@
       </span>
       <input type="checkbox" id="accessoriesToggle" class="switch" />
     </label>
+    <label class="switch-row" id="accessoryResetRow">
+      <span>
+        <strong data-i18n="accessories.admin.reset"></strong>
+        <small data-i18n="accessories.admin.resetHint"></small>
+      </span>
+      <input type="checkbox" id="accessoryResetToggle" class="switch" />
+    </label>
     <p class="acc-admin-sub" data-i18n="accessories.admin.groups"></p>
     <div class="acc-admin-groups" id="accessoryGroups"></div>`;
   const main = document.querySelector('.admin-main');
   main.appendChild(card);
   const toggle = card.querySelector('#accessoriesToggle');
   const box = card.querySelector('#accessoryGroups');
+  const reset = card.querySelector('#accessoryResetToggle');
+  const resetRow = card.querySelector('#accessoryResetRow');
   toggle.addEventListener('change', () => save({ accessories: toggle.checked }));
+  reset.addEventListener('change', () => save({ accessoryReset: reset.checked }));
 
   let shown = '';
   function render(s) {
     if (!('accessories' in s)) return;
     toggle.checked = Boolean(s.accessories);
     box.classList.toggle('off', !s.accessories);
+    reset.checked = s.accessoryReset !== false;
+    resetRow.classList.toggle('off', !s.accessories);
     const groups = s.accessoryGroups || [];
     const key = JSON.stringify(s.accessoryChoices.map((g) => g.id));
     if (key !== shown) {

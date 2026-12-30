@@ -27,7 +27,9 @@
       "title": "Accessoires sur les visages",
       "allow": "Proposer les accessoires aux invités",
       "allowHint": "Un bouton sur la tablette : les invités choisissent un groupe, chaque visage trouvé sur la photo reçoit un accessoire. Détection classique des visages de face, sur l'appareil.",
-      "groups": "Groupes proposés"
+      "groups": "Groupes proposés",
+      "reset": "Remettre les accessoires à zéro entre chaque photo",
+      "resetHint": "Le groupe choisi sur la tablette ne vaut que pour la photo suivante. Désactivé : il reste choisi d'une photo à l'autre."
     },
     "journal": {
       "one": "accessoires {group} (1 visage)",
@@ -36,7 +38,9 @@
       "withGroup": "accessoires {group}",
       "on": "Accessoires sur les visages : activés",
       "off": "Accessoires sur les visages : désactivés",
-      "groups": "Groupes d'accessoires proposés : {groups}"
+      "groups": "Groupes d'accessoires proposés : {groups}",
+      "resetOn": "Accessoires : remise à zéro après chaque photo activée",
+      "resetOff": "Accessoires : remise à zéro après chaque photo désactivée"
     }
   }
 }

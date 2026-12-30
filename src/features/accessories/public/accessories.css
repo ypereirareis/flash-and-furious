@@ -30,7 +30,7 @@
 /* /admin */
 .acc-admin-sub { margin: 16px 0 8px; font-weight: 600; }
 .acc-admin-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
-.acc-admin-groups.off { opacity: .55; }
+.acc-admin-groups.off, #accessoryResetRow.off { opacity: .55; }
 .acc-admin-group { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; background: var(--panel-strong); cursor: pointer; }
 .acc-admin-group input { width: 24px; height: 24px; flex: none; }
 .acc-admin-icon { font-size: 26px; }

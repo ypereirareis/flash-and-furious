@@ -3,15 +3,18 @@
 /*
  * Accessories button of the tablet (module features/accessories/): the guests choose a group of
  * accessories (or none) for their photos; every face found on the photo gets one of the group.
- * The choice is remembered on this tablet.
- * Registered in BOOTH_PARTS: app.js calls render({ settings }) when the settings change and adds
- * shootOptions() to the shot request; it provides busy, toast() and t().
+ * By default (accessoryReset, in /admin) the choice is only for the next photo: back to "none" once
+ * the shot is accepted. Otherwise it stays, and is remembered on this tablet.
+ * Registered in BOOTH_PARTS: app.js calls render({ settings }) when the settings change, adds
+ * shootOptions() to the shot request and calls shotStarted() once the shot is accepted; it
+ * provides busy, toast() and t().
  */
 (function accessoriesButton() {
   const KEY = 'flash-and-furious.accessories';
   let choice = '';
   try { choice = localStorage.getItem(KEY) || ''; } catch (_) { /* storage unavailable */ }
   let offered = []; // [{ id, icon, label, previews }], allowed in /admin (and the mix)
+  let reset = true; // the choice is only for the next photo
 
   const btn = document.createElement('button');
   btn.id = 'accBtn';
@@ -66,9 +69,17 @@
   }
   function close() { panel.hidden = true; }
 
+  // remembered on the tablet only when it stays from one photo to the next
+  function remember() {
+    try {
+      if (reset || !choice) localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, choice);
+    } catch (_) { /* ignored */ }
+  }
+
   function pick(id) {
     choice = id;
-    try { localStorage.setItem(KEY, choice); } catch (_) { /* ignored */ }
+    remember();
     close();
     render();
     const g = current();
@@ -83,6 +94,8 @@
   (window.BOOTH_PARTS = window.BOOTH_PARTS || []).push({
     render({ settings }) {
       if (!('accessories' in settings)) return; // settings not loaded yet
+      reset = settings.accessoryReset !== false;
+      remember();
       const allowed = settings.accessories ? (settings.accessoryChoices || []).filter((g) => (settings.accessoryGroups || []).includes(g.id)) : [];
       offered = allowed.length > 1 && settings.accessoryMix ? [...allowed, { ...settings.accessoryMix, previews: allowed.map((g) => g.previews[0]) }] : allowed;
       if (!offered.length) close();
@@ -90,5 +103,12 @@
     },
     // a group no longer offered (changed in /admin) is not sent: the server would ignore it anyway
     shootOptions: () => (current() ? { accessories: choice } : {}),
+    // the shot was accepted (with the choice sent above): back to "none" for the next one
+    shotStarted() {
+      if (!reset || !choice) return;
+      choice = '';
+      remember();
+      render();
+    },
   });
 })();

@@ -27,7 +27,9 @@
       "title": "Accessories on the faces",
       "allow": "Offer the accessories to the guests",
       "allowHint": "A button on the tablet: the guests choose a group, every face found on the photo gets an accessory. Classic detection of faces seen from the front, on the device.",
-      "groups": "Groups offered"
+      "groups": "Groups offered",
+      "reset": "Reset the accessories after each photo",
+      "resetHint": "The group chosen on the tablet is only for the next photo. Off: it stays chosen from one photo to the next."
     },
     "journal": {
       "one": "{group} accessories (1 face)",
@@ -36,7 +38,9 @@
       "withGroup": "{group} accessories",
       "on": "Accessories on the faces: on",
       "off": "Accessories on the faces: off",
-      "groups": "Groups of accessories offered: {groups}"
+      "groups": "Groups of accessories offered: {groups}",
+      "resetOn": "Accessories: reset after each photo on",
+      "resetOff": "Accessories: reset after each photo off"
     }
   }
 }

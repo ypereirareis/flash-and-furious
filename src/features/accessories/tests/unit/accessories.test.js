@@ -105,11 +105,20 @@ test('photo step: faces found once, kept with the photo; nothing found, photo un
   assert.ok((await d.edit.make(kept)(img)).equals(img.data));
 });
 
-test('settings: off by default, groups checked against the list', async () => {
+test('settings: off by default, groups checked against the list, reset after each photo by default', async () => {
   const d = def('accessories');
   assert.equal(settings.get().accessories, false);
   assert.deepEqual(settings.get().accessoryGroups, acc.GROUPS.map((g) => g.id));
-  assert.deepEqual(d.settings.sanitize({ accessories: 1, accessoryGroups: ['hats', 'nope', 'party'] }), { accessories: true, accessoryGroups: ['party', 'hats'] });
+  assert.equal(settings.get().accessoryReset, true);
+  assert.deepEqual(d.settings.sanitize({ accessories: 1, accessoryGroups: ['hats', 'nope', 'party'] }), { accessories: true, accessoryGroups: ['party', 'hats'], accessoryReset: true });
+  assert.equal(d.settings.sanitize({ accessoryReset: 0 }).accessoryReset, false);
+  assert.deepEqual(d.settingsPatch({ accessoryReset: false }), { patch: { accessoryReset: false } });
+  assert.equal(d.settingsDto(settings.get()).accessoryReset, true);
+  const added = [];
+  const add = (k) => added.push(k);
+  d.journalSettings({ accessories: true, accessoryGroups: ['hats'], accessoryReset: true }, { accessories: true, accessoryGroups: ['hats'], accessoryReset: false }, add);
+  d.journalSettings({ accessories: true, accessoryGroups: ['hats'], accessoryReset: false }, { accessories: true, accessoryGroups: ['hats'], accessoryReset: true }, add);
+  assert.deepEqual(added, ['accessories.journal.resetOff', 'accessories.journal.resetOn']);
   assert.ok(d.settingsPatch({ accessoryGroups: ['nope'] }).error);
   assert.ok(d.settingsPatch({ accessoryGroups: 'hats' }).error);
   assert.deepEqual(d.settingsPatch({ accessories: true, accessoryGroups: ['hats'] }), { patch: { accessories: true, accessoryGroups: ['hats'] } });

@@ -5,7 +5,9 @@ One of the [feature modules](../../../README.md#feature-modules): active when `F
 
 Hats, beards, glasses… on the faces of the photo. **Off by default**: switch it on in `/admin`, "Accessories on
 the faces" card, and tick the groups offered to the guests. On the tablet, an **Accessories** button opens the
-choice: a group, **Mix** (a bit of every group offered) or **None**. The choice is remembered on the tablet.
+choice: a group, **Mix** (a bit of every group offered) or **None**. By default the choice is only for the
+next photo: once it is taken, the button is back to **None**. With "Reset the accessories after each photo"
+turned off in /admin, the choice stays from one photo to the next and is remembered on the tablet.
 Every face found on the photo then gets one accessory of the group, drawn at its size and following the tilt of
 the head; in a group, nobody gets the same accessory while the group has enough of them.
 
