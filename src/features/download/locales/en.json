@@ -1,0 +1,25 @@
+{
+  "download": {
+    "off": "Downloading the photos is switched off.",
+    "select": "Select",
+    "selectAll": "Select all",
+    "selectNone": "Select none",
+    "cancel": "Cancel",
+    "button": "Download",
+    "buttonCount": "Download ({count})",
+    "progress": "Downloading {done}/{total}…",
+    "done": "{count} photo(s) sent to download",
+    "hint": "Tap the photos to download",
+    "admin": {
+      "title": "Download",
+      "allow": "Allow downloading the photos",
+      "allowHint": "From the gallery, one or several photos, in full quality, with their frame and decorations. The browser may ask once to allow downloading several files."
+    },
+    "journal": {
+      "one": "Photo downloaded from the device {ip}",
+      "many": "{count} photos downloaded from the device {ip}",
+      "on": "Photo download: on",
+      "off": "Photo download: off"
+    }
+  }
+}

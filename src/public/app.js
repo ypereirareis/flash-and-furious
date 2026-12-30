@@ -278,6 +278,7 @@ function renderGrid() {
     img.loading = 'lazy';
     img.src = p.thumb;
     img.alt = p.name;
+    b.dataset.name = p.name; // for the feature modules (selection of the download module)
     b.appendChild(img);
     b.addEventListener('click', () => openViewer(i));
     frag.appendChild(b);
@@ -291,6 +292,7 @@ function openViewer(i) {
   viewerIndex = i;
   const p = photos[i];
   els.viewerImg.src = p.view;
+  els.viewer.dataset.name = p.name; // photo shown, for the feature modules
   els.viewerInfo.textContent = `${new Date(p.date).toLocaleString(t('locale'))} · ${i + 1}/${photos.length}`;
   els.viewer.hidden = false;
 }

@@ -1,0 +1,25 @@
+{
+  "download": {
+    "off": "Le téléchargement des photos est désactivé.",
+    "select": "Sélectionner",
+    "selectAll": "Tout sélectionner",
+    "selectNone": "Tout désélectionner",
+    "cancel": "Annuler",
+    "button": "Télécharger",
+    "buttonCount": "Télécharger ({count})",
+    "progress": "Téléchargement {done}/{total}…",
+    "done": "{count} photo(s) envoyée(s) au téléchargement",
+    "hint": "Touchez les photos à télécharger",
+    "admin": {
+      "title": "Téléchargement",
+      "allow": "Permettre de télécharger les photos",
+      "allowHint": "Depuis la galerie, une ou plusieurs photos, en pleine qualité, avec leur cadre et leurs décors. Le navigateur peut demander une fois l'autorisation de télécharger plusieurs fichiers."
+    },
+    "journal": {
+      "one": "Photo téléchargée depuis l'appareil {ip}",
+      "many": "{count} photos téléchargées depuis l'appareil {ip}",
+      "on": "Téléchargement des photos : activé",
+      "off": "Téléchargement des photos : désactivé"
+    }
+  }
+}
