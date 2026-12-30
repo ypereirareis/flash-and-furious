@@ -1,0 +1,23 @@
+/* Download module: selection in the tablet's gallery, button of the viewer */
+.dl-tools { display: flex; gap: 12px; margin-left: auto; }
+.dl-tools[hidden], .dl-tools [hidden], .dl-bar[hidden], .dl-one[hidden] { display: none; }
+.dl-tools .big-btn, .dl-bar .big-btn, .dl-one { width: auto; padding: 0 22px; gap: 10px; }
+.dl-tools .big-btn { background: var(--panel-strong); }
+.dl-tools .dl-cancel { background: var(--coral); color: #fff; }
+.dl-tools svg, .dl-bar svg, .dl-one svg { flex: none; }
+
+/* chosen photos: a ring and a tick */
+.dl-selecting .grid button { position: relative; }
+.dl-selecting .grid button:not(.dl-chosen) img { opacity: .7; }
+.grid button.dl-chosen { box-shadow: 0 0 0 5px var(--sun), 0 6px 18px rgba(0,0,0,.3); transform: scale(.96); }
+.grid button.dl-chosen::after { content: "✓"; position: absolute; top: 10px; right: 10px; width: 44px; height: 44px;
+  display: grid; place-items: center; border-radius: 50%; background: var(--sun); color: #2a1450; font-size: 28px; font-weight: 700; }
+
+/* bottom bar while selecting: room left under the last row */
+.dl-selecting #view-gallery { padding-bottom: 120px; }
+.dl-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; align-items: center; justify-content: space-between;
+  gap: 18px; padding: 16px 22px max(16px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 35%); }
+.dl-hint { color: var(--muted); font-size: 20px; }
+.dl-bar .dl-go, .dl-one { background: linear-gradient(135deg, var(--sun), var(--coral)); color: #2a1450; }
+.dl-bar .dl-go:disabled, .dl-one:disabled { opacity: .5; }
+.dl-one { height: 60px; font-size: 20px; }

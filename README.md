@@ -183,6 +183,7 @@ documented in its own `README.md`:
 | [`bw`](src/features/bw/README.md) | black & white button on the tablet (the guests' choice) | — |
 | [`frames`](src/features/frames/README.md) | a frame on the photos and over live view | Frames card: frame, text |
 | [`decorations`](src/features/decorations/README.md) | the theme's drawings on the tablet and/or on the photos | Colour theme card: on the tablet, on the photos |
+| [`download`](src/features/download/README.md) | downloading the photos from the gallery, at full quality | Download card: on/off (off by default) |
 
 **Choosing the modules**: `FEATURES` in `.env` (then `docker compose up -d`): `all` (default), `none`, or a
 list such as `FEATURES=bw,frames`. The active modules keep all their settings in `/admin`, to change during the
@@ -306,7 +307,7 @@ The admin page adapts by itself: help texts provided by the driver, sections hid
 | `LIVE_QUALITY` | 70 | JPEG quality of the live stream (lower = lighter) |
 | `LIVE_MAX_SECONDS` | 10 | Maximum live view duration (s) |
 | `CAMERA_DRIVER` | canon-eos-1000d | Camera driver (`src/server/cameras/`) |
-| `FEATURES` | all | active [feature modules](#feature-modules): `all`, `none`, or e.g. `bw,frames,decorations,greenscreen` |
+| `FEATURES` | all | active [feature modules](#feature-modules): `all`, `none`, or e.g. `bw,frames,decorations,greenscreen,download` |
 | `FRAME_TITLE` | Flash & Furious | Frame text on first start (then editable in `/admin`) |
 | `HOST_IP` | (auto) | Address shown in `/admin` for the tablet |
 | `TZ` | Europe/Paris | Time zone used to name files |
@@ -416,6 +417,7 @@ Everything but the login asks for a session (cookie given by `POST /api/login`),
 - `GET /api/events`: SSE stream (countdown, phases, new photo, errors, journal entries)
 - `GET /api/journal?limit=50&before=<id>`: event journal, newest first, in the UI language; `before` gives the next page
 - `/media/thumb/:name`, `/media/view/:name`, `/media/tv/:name`: thumbnail, preview (1920 px), slideshow (3840 px); no access to originals: they are retrieved on the host
+- `GET /api/download/:name`: the final photo at full size, as an attachment ([`download`](src/features/download/README.md) module, when allowed in `/admin`; 403 otherwise)
 - `/locales/:lang.json`: UI texts (with those of the modules)
 
 ## License

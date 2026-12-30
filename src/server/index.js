@@ -63,6 +63,7 @@ features.load({
   tr: (key, vars) => tr(key, vars),
   translate: (m) => translate(m),
   chownSafe, cameraUnavailable, captureAside, settingsChanged,
+  finalPhoto: (name) => finalPhoto(name),
 });
 settings.load();
 chownSafe(settings.CONFIG_DIR);
@@ -190,6 +191,19 @@ async function listPhotos() {
   }
   photos.sort((a, b) => b.mtime - a.mtime);
   return photos.map(toDto);
+}
+
+/**
+ * Final file of a photo, as shown in the gallery (frame, decorations… included), at full size:
+ * waits for its full-size version when it is still being computed. null if the name is not a
+ * photo's (path, hidden file). The file may not exist (deleted): up to the caller.
+ */
+async function finalPhoto(name) {
+  const safe = safeName(name);
+  if (!safe || safe !== name) return null;
+  const job = processing.get(safe);
+  if (job) await job.done;
+  return path.join(PHOTOS_DIR, safe);
 }
 
 // thumb: gallery; view: tablet; tv: slideshow on a 4K screen
