@@ -60,6 +60,29 @@ test('today: date written out in the language', () => {
   assert.match(frames.today('en-GB'), /^\d{1,2} [A-Z][a-z]+ \d{4}$/);
 });
 
+test('date of a frame: the day of the photo, frozen with it, by the tablet clock', async () => {
+  const clock = require('../../../../server/clock');
+  const frame = { ...(await frames.get('01-polaroid')), title: 'Date', locale: 'en-GB' };
+  const pixels = async (f) => Buffer.concat((await frames.overlay(f, 600, 400)).map((l) => l.input));
+  const later = Date.now() + 3 * 24 * 3600 * 1000;
+  try {
+    const now = await pixels({ ...frame, date: Date.now() });
+    const frozen = await pixels({ ...frame, date: later });
+    assert.ok(!now.equals(frozen), 'another day, another date on the frame');
+    // no date frozen (an older job): today, by the clock of the tablet
+    clock.learn(later);
+    assert.ok((await pixels({ ...frame })).equals(frozen));
+    // frozen: the day of the photo, whatever the clock says when its full size is made
+    clock.learn(Date.now() + 10 * 24 * 3600 * 1000);
+    assert.ok((await pixels({ ...frame, date: later })).equals(frozen));
+    // a photo taken now: the date is part of its frame
+    const shot = await def('frames').forShot({ frame: '01-polaroid', frameTitle: 'x', lang: 'en' });
+    assert.ok(Math.abs(shot.date - clock.now()) < 1000);
+  } finally {
+    clock.reset();
+  }
+});
+
 test('fitTexts: a long title gets a smaller font, a short one is kept', () => {
   const svg = (text) => `<text x="0" data-fit="500" font-size="46">${text}</text>`;
   // data-fit is a hint for the server only: it is removed from the rendered SVG

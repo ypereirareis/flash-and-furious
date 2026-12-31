@@ -94,8 +94,12 @@
   (window.BOOTH_PARTS = window.BOOTH_PARTS || []).push({
     render({ settings }) {
       if (!('accessories' in settings)) return; // settings not loaded yet
-      reset = settings.accessoryReset !== false;
-      remember();
+      // the storage is shared by the tabs of the tablet: only touched when the option changes
+      const nextReset = settings.accessoryReset !== false;
+      if (nextReset !== reset) {
+        reset = nextReset;
+        remember();
+      }
       const allowed = settings.accessories ? (settings.accessoryChoices || []).filter((g) => (settings.accessoryGroups || []).includes(g.id)) : [];
       offered = allowed.length > 1 && settings.accessoryMix ? [...allowed, { ...settings.accessoryMix, previews: allowed.map((g) => g.previews[0]) }] : allowed;
       if (!offered.length) close();
