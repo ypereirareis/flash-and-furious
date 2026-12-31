@@ -1,0 +1,46 @@
+{
+  "accessories": {
+    "button": "Accessoires",
+    "none": "Aucun",
+    "mix": "Mélange",
+    "choose": "Un accessoire sur chaque visage",
+    "chooseHint": "Choisissez un groupe : chacun en aura un sur la photo.",
+    "close": "Fermer",
+    "chosen": "Accessoires : {group}",
+    "off": "Sans accessoires",
+    "applying": "On ajoute les accessoires…",
+    "unknownGroup": "Groupe d'accessoires inconnu.",
+    "groups": {
+      "party": "Fête",
+      "heroes": "Super-héros",
+      "beards": "Barbes & moustaches",
+      "glasses": "Lunettes rigolotes",
+      "hats": "Chapeaux",
+      "animals": "Animaux",
+      "pirates": "Pirates",
+      "royal": "Royauté",
+      "christmas": "Noël",
+      "halloween": "Halloween",
+      "newyear": "Jour de l'an"
+    },
+    "admin": {
+      "title": "Accessoires sur les visages",
+      "allow": "Proposer les accessoires aux invités",
+      "allowHint": "Un bouton sur la tablette : les invités choisissent un groupe, chaque visage trouvé sur la photo reçoit un accessoire. Détection classique des visages de face, sur l'appareil.",
+      "groups": "Groupes proposés",
+      "reset": "Remettre les accessoires à zéro entre chaque photo",
+      "resetHint": "Le groupe choisi sur la tablette ne vaut que pour la photo suivante. Désactivé : il reste choisi d'une photo à l'autre."
+    },
+    "journal": {
+      "one": "accessoires {group} (1 visage)",
+      "many": "accessoires {group} ({count} visages)",
+      "noFace": "accessoires {group} (aucun visage trouvé)",
+      "withGroup": "accessoires {group}",
+      "on": "Accessoires sur les visages : activés",
+      "off": "Accessoires sur les visages : désactivés",
+      "groups": "Groupes d'accessoires proposés : {groups}",
+      "resetOn": "Accessoires : remise à zéro après chaque photo activée",
+      "resetOff": "Accessoires : remise à zéro après chaque photo désactivée"
+    }
+  }
+}

@@ -66,7 +66,8 @@ function renderLiveMsg() {
 /* ---------- Settings (set in /admin) ---------- */
 let settings = { mirror: true, live: false };
 // What the feature modules add to this screen (see features.js):
-// { render?({ settings, stageFree }), shootOptions?() -> fields of the shot request }
+// { render?({ settings, stageFree }), shootOptions?() -> fields of the shot request,
+//   shotStarted?() once the shot is accepted }
 const parts = window.BOOTH_PARTS;
 
 function applySettings(next) {
@@ -133,6 +134,7 @@ els.shootBtn.addEventListener('click', async () => {
       body: JSON.stringify(Object.assign({}, ...parts.map((p) => (p.shootOptions ? p.shootOptions() : {})))),
     });
     if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || t('booth.cannotStart'));
+    parts.forEach((p) => p.shotStarted && p.shotStarted());
   } catch (e) {
     busy = false;
     els.shootBtn.disabled = !cameraOk;

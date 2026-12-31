@@ -1,0 +1,46 @@
+{
+  "accessories": {
+    "button": "Accessories",
+    "none": "None",
+    "mix": "Mix",
+    "choose": "An accessory on every face",
+    "chooseHint": "Choose a group: everyone gets one on the photo.",
+    "close": "Close",
+    "chosen": "Accessories: {group}",
+    "off": "No accessories",
+    "applying": "Adding the accessories…",
+    "unknownGroup": "Unknown group of accessories.",
+    "groups": {
+      "party": "Party",
+      "heroes": "Superheroes",
+      "beards": "Beards & moustaches",
+      "glasses": "Funny glasses",
+      "hats": "Hats",
+      "animals": "Animals",
+      "pirates": "Pirates",
+      "royal": "Royalty",
+      "christmas": "Christmas",
+      "halloween": "Halloween",
+      "newyear": "New Year's Eve"
+    },
+    "admin": {
+      "title": "Accessories on the faces",
+      "allow": "Offer the accessories to the guests",
+      "allowHint": "A button on the tablet: the guests choose a group, every face found on the photo gets an accessory. Classic detection of faces seen from the front, on the device.",
+      "groups": "Groups offered",
+      "reset": "Reset the accessories after each photo",
+      "resetHint": "The group chosen on the tablet is only for the next photo. Off: it stays chosen from one photo to the next."
+    },
+    "journal": {
+      "one": "{group} accessories (1 face)",
+      "many": "{group} accessories ({count} faces)",
+      "noFace": "{group} accessories (no face found)",
+      "withGroup": "{group} accessories",
+      "on": "Accessories on the faces: on",
+      "off": "Accessories on the faces: off",
+      "groups": "Groups of accessories offered: {groups}",
+      "resetOn": "Accessories: reset after each photo on",
+      "resetOff": "Accessories: reset after each photo off"
+    }
+  }
+}

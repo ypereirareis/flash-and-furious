@@ -156,7 +156,7 @@ To add or change a theme: `src/server/themes.js` (one entry per theme) and its n
 
 ## Photo editing
 
-The edits of the [feature modules](#feature-modules) (green screen, black & white chosen by the guests on
+The edits of the [feature modules](#feature-modules) (green screen, accessories on the faces, black & white chosen by the guests on
 the tablet, frame, theme decorations) are applied in two steps:
 1. a 1920 px version for the tablet, in a fraction of a second: the photo shows up and the next shot can start;
 2. the full-size photo, then its 4K version for the slideshow, in the background, one photo at a time.
@@ -183,6 +183,7 @@ documented in its own `README.md`:
 | [`bw`](src/features/bw/README.md) | black & white button on the tablet (the guests' choice) | — |
 | [`frames`](src/features/frames/README.md) | a frame on the photos and over live view | Frames card: frame, text |
 | [`decorations`](src/features/decorations/README.md) | the theme's drawings on the tablet and/or on the photos | Colour theme card: on the tablet, on the photos |
+| [`accessories`](src/features/accessories/README.md) | hats, beards, glasses… on every face of the photo, the group chosen on the tablet (faces found without a neural network) | Accessories card: on/off (off by default), groups offered, reset the choice after each photo (on by default) |
 | [`download`](src/features/download/README.md) | downloading the photos from the gallery, at full quality | Download card: on/off (off by default) |
 
 **Choosing the modules**: `FEATURES` in `.env` (then `docker compose up -d`): `all` (default), `none`, or a
@@ -307,7 +308,7 @@ The admin page adapts by itself: help texts provided by the driver, sections hid
 | `LIVE_QUALITY` | 70 | JPEG quality of the live stream (lower = lighter) |
 | `LIVE_MAX_SECONDS` | 10 | Maximum live view duration (s) |
 | `CAMERA_DRIVER` | canon-eos-1000d | Camera driver (`src/server/cameras/`) |
-| `FEATURES` | all | active [feature modules](#feature-modules): `all`, `none`, or e.g. `bw,frames,decorations,greenscreen,download` |
+| `FEATURES` | all | active [feature modules](#feature-modules): `all`, `none`, or e.g. `bw,frames,decorations,greenscreen,download,accessories` |
 | `FRAME_TITLE` | Flash & Furious | Frame text on first start (then editable in `/admin`) |
 | `HOST_IP` | (auto) | Address shown in `/admin` for the tablet |
 | `TZ` | Europe/Paris | Time zone used to name files |
