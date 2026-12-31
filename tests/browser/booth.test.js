@@ -39,7 +39,7 @@ const lastPhotoEntry = async () => (await server.json('/api/journal?limit=10')).
 /** Logs in on the login page the browser was sent to. */
 async function logIn() {
   await page.waitFor('document.getElementById("loginForm")', { what: 'the login page' });
-  await page.evaluate(`document.getElementById('password').value = ${JSON.stringify(PASSWORD)}`);
+  await page.call((password) => { document.getElementById('password').value = password; }, PASSWORD);
   await page.leave(() => page.evaluate("document.getElementById('loginForm').requestSubmit()"));
 }
 /** Tablet page loaded, camera seen; { fresh: true }: choices of the earlier tests forgotten. */
@@ -110,10 +110,11 @@ test('accessories: chosen for the next photo only, kept if the shot cannot start
   const label = () => page.text('#accBtn .acc-label');
   const pick = async (name) => {
     await page.click('#accBtn');
-    await page.waitFor(`[...document.querySelectorAll('.acc-tile')].some((b) => b.textContent.includes(${JSON.stringify(name)}))`);
+    const tile = (n) => [...document.querySelectorAll('.acc-tile')].some((b) => b.textContent.includes(n));
+    await page.waitFor(tile, { args: [name], what: `the ${name} tile` });
     assert.equal(await page.evaluate("document.querySelectorAll('.acc-tile').length"), 4, 'None, the 2 groups, Mix');
-    await page.evaluate(`[...document.querySelectorAll('.acc-tile')].find((b) => b.textContent.includes(${JSON.stringify(name)})).click()`);
-    await page.waitFor(`document.querySelector('#accBtn .acc-label').textContent === ${JSON.stringify(name)}`);
+    await page.call((n) => [...document.querySelectorAll('.acc-tile')].find((b) => b.textContent.includes(n)).click(), name);
+    await page.waitFor((n) => document.querySelector('#accBtn .acc-label').textContent === n, { args: [name], what: `${name} chosen` });
   };
 
   // reset after each photo (the default)

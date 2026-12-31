@@ -45,19 +45,38 @@ async function connect(url) {
 
 /** A tab: navigation, JavaScript in the page, clicks. */
 function makePage(cdp) {
-  /** Value of a JavaScript expression in the page (promises awaited). */
-  async function evaluate(expression) {
-    const r = await cdp.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
-    if (r.exceptionDetails) throw new Error(`${expression}: ${r.exceptionDetails.exception?.description || r.exceptionDetails.text}`);
+  const failed = (what, r) => {
+    if (r.exceptionDetails) throw new Error(`${what}: ${r.exceptionDetails.exception?.description || r.exceptionDetails.text}`);
     return r.result.value;
+  };
+  /** Value of a fixed JavaScript expression in the page (promises awaited). */
+  async function evaluate(expression) {
+    return failed(expression, await cdp.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }));
   }
-  /** Waits until the expression is truthy; returns its value. */
-  async function waitFor(expression, { timeout = 15000, what = expression } = {}) {
+  /**
+   * Result of a function of the test run in the page, with values given as its arguments (never
+   * written into the code): page.call((sel) => document.querySelector(sel).id, '#x').
+   */
+  async function call(fn, ...args) {
+    const { result } = await cdp.send('Runtime.evaluate', { expression: 'globalThis' });
+    return failed(fn.name || 'function', await cdp.send('Runtime.callFunctionOn', {
+      functionDeclaration: fn.toString(),
+      objectId: result.objectId,
+      arguments: args.map((value) => ({ value })),
+      awaitPromise: true,
+      returnByValue: true,
+    }));
+  }
+  /**
+   * Waits until the check is truthy; returns its value. check: a fixed expression, or a function
+   * run in the page with { args }.
+   */
+  async function waitFor(check, { timeout = 15000, what = String(check), args = [] } = {}) {
     const end = Date.now() + timeout;
     let last;
     for (;;) {
       try {
-        last = await evaluate(expression);
+        last = typeof check === 'function' ? await call(check, ...args) : await evaluate(check);
         if (last) return last;
       } catch (err) {
         last = err.message; // page being loaded
@@ -71,6 +90,7 @@ function makePage(cdp) {
   const loaded = (what) => waitFor('!window.__leaving && document.readyState === "complete"', { what });
   const page = {
     evaluate,
+    call,
     waitFor,
     async goto(url) {
       await mark();
@@ -90,11 +110,13 @@ function makePage(cdp) {
     },
     /** Clicks the element, once it is shown and enabled. */
     async click(selector) {
-      const sel = JSON.stringify(selector);
-      await waitFor(`(() => { const el = document.querySelector(${sel}); return el && !el.disabled && el.offsetParent !== null; })()`, { what: `${selector} to be clickable` });
-      await evaluate(`document.querySelector(${sel}).click()`);
+      await waitFor((sel) => {
+        const el = document.querySelector(sel);
+        return el && !el.disabled && el.offsetParent !== null;
+      }, { args: [selector], what: `${selector} to be clickable` });
+      await call((sel) => document.querySelector(sel).click(), selector);
     },
-    text: (selector) => evaluate(`(document.querySelector(${JSON.stringify(selector)}) || {}).textContent?.trim()`),
+    text: (selector) => call((sel) => (document.querySelector(sel) || {}).textContent?.trim(), selector),
     path: () => evaluate('location.pathname + location.search + location.hash'),
     /** Script run in every page before its own (e.g. window.confirm answered). */
     addInitScript: (source) => cdp.send('Page.addScriptToEvaluateOnNewDocument', { source }),
