@@ -12,6 +12,7 @@ const journal = require('../../src/server/journal');
 const themes = require('../../src/server/themes');
 const photo = require('../../src/server/photo');
 const features = require('../../src/server/features');
+const clock = require('../../src/server/clock');
 
 const lang = () => settings.get().lang;
 const tr = (key, vars) => i18n.t(lang(), key, vars);
@@ -23,7 +24,7 @@ const core = {
   captureAside: async () => { throw new Error('no camera in the unit tests'); },
   settingsChanged: async () => settings.get(),
   finalPhoto: async () => null,
-  now: () => Date.now(),
+  now: () => clock.now(),
 };
 features.load(core);
 

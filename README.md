@@ -351,9 +351,10 @@ To move to a major version (e.g. express 5), change the version in `package.json
 Everything runs in Docker, in the app image (no Node needed on the host):
 
 ```bash
-./scripts/test.sh                       # unit tests, then functional tests with the fake camera
+./scripts/test.sh                       # unit, functional (fake camera) and browser tests
 ./scripts/test.sh unit                  # unit tests only (a few seconds)
 ./scripts/test.sh functional            # functional tests, fake camera (about 1 min)
+./scripts/test.sh browser               # the tablet and login pages in headless Chromium (fake camera)
 ./scripts/test.sh functional --real     # functional tests with the camera plugged in: it fires about 12 times
 ./scripts/test.sh functional --only queue --keep   # one test file; keep photos, server logs and timings
 ```
@@ -369,7 +370,14 @@ Everything runs in Docker, in the app image (no Node needed on the host):
   without frame, upright photo, RAW+JPEG, photo refused while another is in progress, live view,
   the queue of full-size photos, storage problems, focus failure, request limit, power cut and clean stop
   during processing, event journal, green screen (calibration, backgrounds, photos with decorations and in
-  black & white), frames (colour, black & white, decorations, broken frame, settings, module off), modules chosen with `FEATURES`. A timings table is printed at the end.
+  black & white), frames (colour, black & white, decorations, broken frame, settings, module off, date of the
+  tablet), accessories, downloads, password, photos dated by the tablet, modules chosen with `FEATURES`. A timings table is printed at the end.
+- **Browser tests** (`tests/browser/`): the same test server, with the tablet and login pages opened in headless
+  Chromium (an image built from the test one, `tests/browser/Dockerfile`), driven over its DevTools protocol
+  (`tests/browser/browser.js`, no npm package). Covered: back to the page asked for after the login (`#gallery`
+  included), log out, the black & white button (look, sent with the photo, kept), the accessories choice (reset
+  after each photo or kept, kept when the shot cannot start), the tablet's time sent with the photo. On a
+  failure, a screenshot is saved in the test folder (`--keep`). Always with the fake camera: not run with `--real`.
 - **Test module** (`tests/functional/modules/testedit`): loaded by the test servers only, it edits a photo on
   request, so the tests of the core do not depend on the real modules (which can be removed).
 - **Fake camera** (`tests/fake-camera/gphoto2`): answers like a Canon EOS 1000D; the tests switch it to
@@ -379,6 +387,17 @@ Everything runs in Docker, in the app image (no Node needed on the host):
   started again; the desktop automount is released if needed. Your photos and settings are not touched:
   the tests use temporary folders. Like the app, the tests run as you, with the group of the camera's USB device
   (`USB_GID`, 46 by default): a camera problem that only shows when not running as root is caught.
+
+### On the Raspberry Pi
+
+The same script, run by hand on the Pi from the project folder (Docker installed, the app set up with its
+`.env`). The images are built for the Pi's processor (ARM); the first run takes a while (Chromium is downloaded
+for the browser tests).
+
+```bash
+./scripts/test.sh                       # everything with the fake camera: the app keeps running
+./scripts/test.sh functional --real     # then with the camera plugged in and switched on (it fires about 12 times)
+```
 
 ## Contributing
 

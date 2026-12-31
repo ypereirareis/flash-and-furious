@@ -5,6 +5,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
+const sharp = require('sharp');
 const { REAL, fakeOnly, startServer, shoot, waitFullSize, media, orientedSize, colourAt, isGrey } = require('../../../../../tests/functional/helpers');
 
 let server;
@@ -91,6 +92,19 @@ test('frame that cannot be applied: photo saved as is, with a message', { skip: 
   } finally {
     await other.stop();
   }
+});
+
+test('date on the frame: the day of the tablet, the same for every photo of that day', { skip: fakeOnly }, async () => {
+  await server.settings({ frame: '01-polaroid', frameTitle: 'Date', photoDeco: false });
+  // pixels that differ between two full-size photos (the fake camera always gives the same one)
+  const grey = async (shot) => sharp(await finalFile(shot)).resize(1200).greyscale().raw().toBuffer();
+  const changed = (a, b) => a.reduce((n, v, i) => n + (Math.abs(v - b[i]) > 40 ? 1 : 0), 0);
+  const today = await grey(await shoot(server, { clientTime: Date.now() }));
+  const later = Date.now() + 3 * 24 * 3600 * 1000; // the tablet is 3 days ahead of the server
+  const first = await grey(await shoot(server, { clientTime: later }));
+  const second = await grey(await shoot(server, { clientTime: later + 60000 }));
+  assert.ok(changed(today, first) > 50, 'another date written on the frame');
+  assert.equal(changed(first, second), 0, 'the same day: the same frame');
 });
 
 test('switched off (not in FEATURES): no routes, no settings for the screens, photos never framed', { skip: fakeOnly }, async () => {

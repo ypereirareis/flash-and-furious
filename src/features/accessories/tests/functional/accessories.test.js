@@ -80,6 +80,9 @@ test('mix and refused choices', { skip: fakeOnly }, async () => {
   assert.equal(bad.status, 400);
   assert.equal((await server.api('/api/accessories/hats/top-hat.svg')).status, 200);
   assert.equal((await server.api('/api/accessories/hats/nope.svg')).status, 404);
+  // the drawings too ask for the password
+  const anon = await fetch(`${server.url}/api/accessories/hats/top-hat.svg`);
+  assert.equal(anon.status, 401);
 });
 
 test('switched off (not in FEATURES): no route, no setting, never applied', { skip: fakeOnly }, async () => {
