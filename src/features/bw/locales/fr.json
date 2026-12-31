@@ -1,6 +1,8 @@
 {
   "bw": {
     "button": "Noir & blanc",
+    "buttonOn": "N&B activé",
+    "badge": "N&B",
     "on": "Photos en noir et blanc",
     "off": "Photos en couleur",
     "applying": "Passage en noir et blanc…",

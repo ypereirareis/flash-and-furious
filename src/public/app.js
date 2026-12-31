@@ -131,7 +131,8 @@ els.shootBtn.addEventListener('click', async () => {
   try {
     const r = await fetch('/api/shoot', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(Object.assign({}, ...parts.map((p) => (p.shootOptions ? p.shootOptions() : {})))),
+      // clientTime: the time of this tablet, used for the photo (see server/clock.js)
+      body: JSON.stringify(Object.assign({ clientTime: Date.now() }, ...parts.map((p) => (p.shootOptions ? p.shootOptions() : {})))),
     });
     if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || t('booth.cannotStart'));
     parts.forEach((p) => p.shotStarted && p.shotStarted());

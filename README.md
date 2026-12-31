@@ -232,6 +232,16 @@ In auto, if the camera does not fire (could not focus), the server refocuses and
 3. Capture, then the file is copied to the host (`--capture-image-and-download --keep`). The photo is shown in large; live view does not resume.
 
 **No camera setting is ever changed**: no firmware, mode, capture target or exposure.
+
+### Date and time of the photos
+
+A Raspberry Pi has no battery-backed clock: without internet (e.g. as a Wi-Fi access point for the tablet) it
+starts again at the time it was switched off. So the page that takes a photo sends its own time with it, and the
+app follows it (`src/server/clock.js`): file names, gallery dates and order, the date on the frames and the
+journal are those of the tablet. The gap is written in the journal (at most once an hour) when it is over 2 minutes.
+Until a first photo, and with a time that cannot be right (before 2024), the server's clock is used.
+The system clock is never changed, and the EXIF date in the JPEG stays the camera's (set it on the camera).
+A clock module for the Pi (e.g. DS3231, or the battery connector of the Pi 5) gives the right time from start-up.
 With `--keep`, the photo also stays on the memory card if the camera records to it.
 
 ## Recommended settings, to set yourself on the camera
@@ -311,7 +321,7 @@ The admin page adapts by itself: help texts provided by the driver, sections hid
 | `FEATURES` | all | active [feature modules](#feature-modules): `all`, `none`, or e.g. `bw,frames,decorations,greenscreen,download,accessories` |
 | `FRAME_TITLE` | Flash & Furious | Frame text on first start (then editable in `/admin`) |
 | `HOST_IP` | (auto) | Address shown in `/admin` for the tablet |
-| `TZ` | Europe/Paris | Time zone used to name files |
+| `TZ` | Europe/Paris | Time zone used to name files and for the date on the frames |
 | `PUID` / `PGID` | 1000 | The app runs as this user, owner of the files it creates ([details](#running-as-a-user-not-root)) |
 | `USB_GID` | 46 | Group of the camera's USB device on the host, added to the app's user |
 | `PHOTOS_PATH`, `PHOTOS_CREATE`, `PHOTOS_EXTERNAL`, `STORAGE_MIN_FREE_MB` | see [Photos folder](#photos-folder) | Photos folder on the host |
@@ -406,7 +416,8 @@ Everything but the login asks for a session (cookie given by `POST /api/login`),
 - `POST /api/login` `{ "password" }`: opens a session (HttpOnly cookie, `SESSION_HOURS`); `POST /api/logout`: closes it
 - `GET /api/session`: logged in or not, until when, and the language and theme of the login page (public)
 - `GET /api/status`: camera detected or not, shot in progress
-- `POST /api/shoot`: takes a photo (with the `/admin` settings)
+- `POST /api/shoot` `{ "clientTime" }`: takes a photo (with the `/admin` settings); `clientTime`: the time of the
+  device, in ms since 1970 UTC, followed for the photo's date (see [Date and time of the photos](#date-and-time-of-the-photos))
 - `GET /api/settings`, `PUT /api/settings` `{ "mirror", "live", "theme", "lang" }` and those of the active modules
   (`"frame", "frameTitle"`, `"screenDeco", "photoDeco"`, `"greenScreen", "background", "greenTolerance"`), `GET /api/themes`, `GET /api/languages`: settings
 - `GET /api/features`: active feature modules and their files for the screens

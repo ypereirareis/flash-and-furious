@@ -1,10 +1,14 @@
 /* Accessories module: button and choice of the tablet, card of /admin */
 .big-btn.acc-btn { height: 64px; font-size: 22px; background: var(--panel-strong); color: var(--text);
-  box-shadow: inset 0 0 0 2px var(--line); overflow: hidden; }
+  box-shadow: inset 0 0 0 2px var(--line); position: relative; }
 .big-btn.acc-btn[hidden] { display: none; }
 .big-btn.acc-btn.active { background: linear-gradient(135deg, var(--sun), var(--coral)); color: #2a1450; box-shadow: 0 6px 20px rgba(0, 0, 0, .35); }
+/* same tick as the black & white button: chosen for the next photo */
+.big-btn.acc-btn.active::after { content: "✓"; position: absolute; top: -12px; right: -10px; width: 34px; height: 34px;
+  display: grid; place-items: center; border-radius: 50%; background: #2a1450; color: #fff; border: 3px solid #fff;
+  font-size: 19px; font-weight: 800; line-height: 1; box-shadow: 0 3px 10px rgba(0, 0, 0, .45); }
 .acc-btn .acc-icon { font-size: 28px; }
-.acc-btn .acc-label { overflow: hidden; text-overflow: ellipsis; }
+.acc-btn .acc-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 @media (orientation: portrait) {
   .big-btn.acc-btn { order: 1; width: 230px; }
 }

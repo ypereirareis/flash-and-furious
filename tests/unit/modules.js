@@ -23,6 +23,7 @@ const core = {
   captureAside: async () => { throw new Error('no camera in the unit tests'); },
   settingsChanged: async () => settings.get(),
   finalPhoto: async () => null,
+  now: () => Date.now(),
 };
 features.load(core);
 

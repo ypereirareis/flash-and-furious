@@ -103,12 +103,12 @@ module.exports = function frames(core) {
 
     router,
 
-    // the frame of a photo taken now, with its title and date language frozen (null: no frame)
+    // the frame of a photo taken now, with its title, date and date language frozen (null: no frame)
     async forShot(conf) {
       if (!conf.frame) return null;
       const found = await render.get(conf.frame).catch(() => null);
       if (!found) return null;
-      return { ...found, label: label(found), title: conf.frameTitle, locale: core.i18n.t(conf.lang, 'locale') };
+      return { ...found, label: label(found), title: conf.frameTitle, locale: core.i18n.t(conf.lang, 'locale'), date: core.now() };
     },
     // laid over the photo in its own colours, before the other layers (decorations)
     edit: { stage: 'layers', make: (frame) => (width, height) => render.overlay(frame, width, height) },

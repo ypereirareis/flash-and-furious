@@ -9,7 +9,7 @@ with the text shown on them (event title). The chosen frame is shown on top of l
 themselves inside it. In black & white, the frame keeps its colours.
 
 Adding a frame: drop a transparent PNG or a 3:2 SVG into `frames/` (see the `README.txt` there). No restart needed.
-In SVGs, `{{title}}` is replaced with the text typed in `/admin` (the same for every frame) and `{{date}}` with today's date.
+In SVGs, `{{title}}` is replaced with the text typed in `/admin` (the same for every frame) and `{{date}}` with the date of the photo, by the clock of the tablet that took it (see [Date and time of the photos](../../../README.md#date-and-time-of-the-photos)).
 
 The theme decorations on photos do not depend on it: they are the [`decorations`](../decorations/README.md) module.
 

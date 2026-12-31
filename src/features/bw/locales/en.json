@@ -1,6 +1,8 @@
 {
   "bw": {
     "button": "Black & white",
+    "buttonOn": "B&W on",
+    "badge": "B&W",
     "on": "Black & white photos",
     "off": "Colour photos",
     "applying": "Converting to black & white…",
