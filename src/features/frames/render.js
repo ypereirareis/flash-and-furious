@@ -9,15 +9,19 @@ const path = require('path');
 const fsp = require('fs').promises;
 const sharp = require('sharp');
 const { toRaw, rawLayer } = require('../../server/photo');
+const clock = require('../../server/clock');
 
 const FRAMES_DIR = path.resolve(process.env.FRAMES_DIR || path.join(__dirname, 'frames'));
 const FRAME_RE = /\.(png|svg)$/i;
 
 const xmlEscape = (s) => String(s).replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]));
 
-/** Today's date, written out in the given locale (e.g. "24 November 2026"). */
-function today(locale = 'en-GB') {
-  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+/**
+ * A date written out in the given locale (e.g. "24 November 2026"): the photo's (when, ms), or
+ * today's by the time of the app (the tablet's, see server/clock.js).
+ */
+function today(locale = 'en-GB', when = clock.now()) {
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(when));
 }
 
 function labelFromFile(file) {
@@ -134,8 +138,8 @@ function opaqueParts({ data, info }) {
 }
 
 /** Frame layers for an image of this size, its fully transparent middle left out. */
-async function layers(frame, width, height, { title = '', locale } = {}) {
-  return opaqueParts(await renderFrame(frame, width, height, title, today(locale)));
+async function layers(frame, width, height, { title = '', locale, date } = {}) {
+  return opaqueParts(await renderFrame(frame, width, height, title, today(locale, date)));
 }
 
 /**
@@ -183,11 +187,12 @@ async function preview(frame, opts = {}) {
  * sets are kept: the screen size (fast version) and the full size. Only the
  * non-transparent parts are kept (see opaqueParts): a few tens of MB for a 24 Mpx camera,
  * depending on the frame.
- * @param {object} frame { id, mtime, file, title, locale }
+ * @param {object} frame { id, mtime, file, title, locale, date }
  */
 const overlayCache = new Map();
 async function overlay(frame, width, height) {
-  const key = [frame.id, frame.mtime, width, height, today(frame.locale), frame.title].join(':');
+  // frame.date: the day of the photo, frozen with it (its full size may be made after midnight)
+  const key = [frame.id, frame.mtime, width, height, today(frame.locale, frame.date), frame.title].join(':');
   if (!overlayCache.has(key)) {
     while (overlayCache.size >= 2) overlayCache.delete(overlayCache.keys().next().value); // free before rendering
     overlayCache.set(key, layers(frame, width, height, frame).catch((e) => { overlayCache.delete(key); throw e; }));

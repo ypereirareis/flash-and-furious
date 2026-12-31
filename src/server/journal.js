@@ -30,6 +30,7 @@
 const fs = require('fs');
 const fsp = fs.promises;
 const path = require('path');
+const clock = require('./clock');
 
 const LEVELS = ['info', 'success', 'warning', 'error'];
 const CATEGORIES = ['photo', 'camera', 'storage', 'settings', 'system'];
@@ -139,7 +140,7 @@ function add(level, category, key, vars = {}, detail = null) {
       return null;
     }
     minute.count += 1;
-    return push(make(level, category, key, vars, detail, now));
+    return push(make(level, category, key, vars, detail, clock.now())); // time of the tablet (see clock.js)
   } catch (err) {
     console.error(`[journal] entry skipped: ${err.message}`);
     return null;

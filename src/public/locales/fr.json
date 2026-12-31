@@ -186,6 +186,12 @@
     "settingMirrorOn": "Effet miroir : activé",
     "settingMirrorOff": "Effet miroir : désactivé",
     "settingLang": "Langue : {value}",
-    "skipped": "{count} entrées du journal ignorées (trop nombreuses en une minute)"
+    "skipped": "{count} entrées du journal ignorées (trop nombreuses en une minute)",
+    "clockFromClient": "Horloge du serveur décalée de {gap} : l'heure de la tablette qui prend la photo est utilisée"
+  },
+  "clock": {
+    "minutes": "{n} min",
+    "hours": "{n} h",
+    "days": "{n} jours"
   }
 }

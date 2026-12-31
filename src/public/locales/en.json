@@ -186,6 +186,12 @@
     "settingMirrorOn": "Mirror effect: on",
     "settingMirrorOff": "Mirror effect: off",
     "settingLang": "Language: {value}",
-    "skipped": "{count} journal entries skipped (too many in a minute)"
+    "skipped": "{count} journal entries skipped (too many in a minute)",
+    "clockFromClient": "Server clock off by {gap}: the time of the tablet taking the photo is used"
+  },
+  "clock": {
+    "minutes": "{n} min",
+    "hours": "{n} h",
+    "days": "{n} days"
   }
 }

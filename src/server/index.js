@@ -16,6 +16,7 @@ const themes = require('./themes');
 const i18n = require('./i18n');
 const storage = require('./storage');
 const journal = require('./journal');
+const clock = require('./clock'); // time of the device that takes the photos
 let shuttingDown = false; // set by SIGTERM / SIGINT (clean stop)
 const { IMAGE_RE, safeName, timestamp, toDto, lanAddresses } = require('./photos');
 const { cleanCache } = require('./cache');
@@ -64,6 +65,7 @@ features.load({
   translate: (m) => translate(m),
   chownSafe, cameraUnavailable, captureAside, settingsChanged,
   finalPhoto: (name) => finalPhoto(name),
+  now: () => clock.now(),
 });
 settings.load();
 chownSafe(settings.CONFIG_DIR);
@@ -347,6 +349,7 @@ async function runShoot(delay, useLive, edits) {
 
     setPhase('capturing', { focus });
     const before = Date.now();
+    const shotAt = clock.now(); // date of the photo's files (gallery order and time)
     const listShot = async () => (await fsp.readdir(PHOTOS_DIR)).filter((f) => f.startsWith(baseName));
     const short = (o) => String(o || '').trim().replace(/\s+/g, ' ') || '(nothing)';
     let out = await camera.capture(PHOTOS_DIR, baseName);
@@ -377,12 +380,15 @@ async function runShoot(delay, useLive, edits) {
       }
     }
 
-    files.forEach((f) => chownSafe(path.join(PHOTOS_DIR, f)));
+    for (const f of files) {
+      chownSafe(path.join(PHOTOS_DIR, f));
+      await fsp.utimes(path.join(PHOTOS_DIR, f), new Date(shotAt), new Date(shotAt)).catch(() => {});
+    }
     const jpeg = files.find((f) => IMAGE_RE.test(f));
     console.log(`[shoot] ${files.join(', ') || 'no file'} in ${Date.now() - before} ms`);
 
     if (!jpeg) throw fail({ key: files.length ? 'shoot.noJpeg' : 'shoot.noFiles' }, 'no jpeg');
-    if (Object.keys(edits).length) await processPhoto(files, jpeg, edits);
+    if (Object.keys(edits).length) await processPhoto(files, jpeg, edits, shotAt);
     const job = processing.get(jpeg);
     const mtime = job ? job.mtime : (await fsp.stat(path.join(PHOTOS_DIR, jpeg))).mtimeMs;
     // Pre-generate the screen versions: the tablet one is awaited, the 4K one (TV)
@@ -434,13 +440,13 @@ const jobFile = (name) => path.join(CACHE_DIR, `pending_${name}.json`);
  * Edited photo: the original files (JPEG, RAW; as taken) move to photos/originals/ and the
  * edited version takes the photo's name in photos/.
  */
-async function processPhoto(files, jpeg, edits) {
+async function processPhoto(files, jpeg, edits, shotAt) {
   const what = features.journalDetails(edits).map(translate).join(' + ');
   setPhase('editing', editStep(edits));
   const t = Date.now();
   for (const f of files) await fsp.rename(path.join(PHOTOS_DIR, f), path.join(ORIGINALS_DIR, f));
   const original = path.join(ORIGINALS_DIR, jpeg);
-  const job = { name: jpeg, edits, mtime: Date.now() };
+  const job = { name: jpeg, edits, mtime: shotAt };
   try {
     const tmp = `${screenFile(jpeg)}.tmp`;
     await edit(edits, original, tmp, { maxSize: SIZES.view, quality: QUALITY.view });
@@ -672,6 +678,9 @@ app.post('/api/shoot', async (req, res) => {
   // Everything is decided by the admin settings (/admin), not by the tablet
   const delay = DEFAULT_DELAY;
   const conf = settings.get();
+  // the time of this device is the time of the photo (a Raspberry Pi without internet has a wrong clock)
+  const learned = clock.learn((req.body || {}).clientTime);
+  if (learned.warn) journal.add('warning', 'system', 'journal.clockFromClient', { gap: clock.gapText(learned.gap) });
   // edits of the feature modules, frozen at the time of the photo (some chosen on the tablet)
   const edits = await features.forShot(conf, req.body || {});
   runShoot(delay, conf.live, edits); // asynchronous: progress is sent through /api/events

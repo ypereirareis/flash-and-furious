@@ -6,6 +6,7 @@
 
 const path = require('path');
 const os = require('os');
+const clock = require('./clock');
 
 /** Files shown as photos: JPEG only (a RAW file stays next to its JPEG). */
 const IMAGE_RE = /\.(jpe?g)$/i;
@@ -18,7 +19,7 @@ function safeName(name) {
 }
 
 /** Date and time of a photo, for its file name: 20261125_074116_022 */
-function timestamp(d = new Date()) {
+function timestamp(d = new Date(clock.now())) {
   const p = (n, l = 2) => String(n).padStart(l, '0');
   return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}_${p(d.getMilliseconds(), 3)}`;
 }
